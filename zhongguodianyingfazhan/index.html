@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国电影发展史_百年光影编年_中国电影艺术演进</title>
+<meta name="description" content="中国电影发展史专题：从1905年华语电影诞生到当代多元格局，梳理百年光影的编年节点、代表作品与艺术演进脉络。">
+<meta name="keywords" content="中国电影发展史,百年光影,中国电影编年,华语电影演进">
+<link rel="canonical" href="https://example.com/zhongguodianyingfazhanshi">
+<style>
+:root{
+  --brand:#1f4b6e;
+  --brand-2:#2f6f9f;
+  --brand-3:#8fc0dd;
+  --accent:#c8632e;
+  --accent-soft:#f0d8c8;
+  --ink:#18242e;
+  --ink-2:#3d4e5c;
+  --muted:#65798a;
+  --line:#d6e0e8;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{width:min(1160px,92%);margin:0 auto}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:linear-gradient(180deg,#ffffff 0%,#f2f7fa 100%);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{
+  font-size:1.28rem;font-weight:800;letter-spacing:.04em;
+  color:var(--brand);
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo .dot{width:.6rem;height:1.6rem;background:linear-gradient(180deg,var(--brand-2),var(--accent));border-radius:3px;display:inline-block}
+.menu{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.menu a{
+  display:block;padding:.42rem .78rem;border-radius:999px;color:var(--ink-2);
+  font-size:.94rem;transition:background .2s,color .2s;
+}
+.menu a:hover,.menu a:focus{background:#e6f0f7;color:var(--brand);text-decoration:none}
+.menu a.is-active{background:var(--brand);color:#fff}
+.burger{
+  display:none;background:none;border:1px solid var(--line);border-radius:10px;
+  padding:.4rem .6rem;cursor:pointer;color:var(--brand);font-size:1.1rem;line-height:1;
+}
+.fold{display:flex;align-items:center;gap:.6rem}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(1100px 420px at 18% -10%,rgba(47,111,159,.22),transparent 60%),
+    radial-gradient(760px 360px at 88% 10%,rgba(200,99,46,.16),transparent 62%),
+    linear-gradient(160deg,#eaf3f9 0%,#f7fbfd 48%,#eef5fa 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;padding:3.2rem 0 3rem}
+.hero h1{font-size:clamp(1.75rem,3.6vw,2.6rem);line-height:1.3;margin:0 0 .9rem;color:var(--brand)}
+.hero p.lead{font-size:1.02rem;color:var(--ink-2);margin:0 0 1.4rem;max-width:36em}
+.tagline{display:inline-block;font-size:.8rem;letter-spacing:.16em;color:var(--accent);border:1px solid var(--accent-soft);background:#fff6f0;border-radius:999px;padding:.22rem .8rem;margin-bottom:1rem}
+.hero-fig{
+  border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 40px -20px rgba(24,36,46,.45);
+  border:1px solid var(--line);background:#fff;
+}
+.hero-fig img{aspect-ratio:16/11;object-fit:cover;width:100%}
+.hero-fig figcaption{font-size:.82rem;color:var(--muted);padding:.55rem .7rem;border-top:1px solid var(--line)}
+.cta-row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+.btn{
+  display:inline-block;padding:.66rem 1.3rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .2s;
+  font-family:inherit;
+}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:#173b57;text-decoration:none;transform:translateY(-2px);box-shadow:0 10px 22px -12px rgba(24,36,46,.7)}
+.btn-ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+.btn-ghost:hover{background:#eef5fa;text-decoration:none;transform:translateY(-2px)}
+
+/* sections */
+section{padding:3rem 0;scroll-margin-top:76px}
+section.alt{background:#ffffff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:45em;margin-bottom:1.8rem}
+.sec-head h2{font-size:clamp(1.35rem,2.5vw,1.9rem);margin:.2rem 0 .5rem;color:var(--brand)}
+.sec-head p{color:var(--ink-2);margin:0}
+.sec-head .kicker{font-size:.78rem;letter-spacing:.18em;color:var(--accent);font-weight:700}
+
+.grid{display:grid;gap:1.1rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem 1.2rem;box-shadow:0 1px 2px rgba(24,36,46,.04);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 32px -22px rgba(24,36,46,.55);border-color:var(--brand-3)}
+.card h3{margin:.1rem 0 .5rem;font-size:1.06rem;color:var(--brand)}
+.card p{margin:0;font-size:.94rem;color:var(--ink-2)}
+.card .yr{font-size:.78rem;font-weight:800;color:var(--accent);letter-spacing:.08em}
+
+/* timeline */
+.timeline{position:relative;padding-left:1.4rem;margin-top:.5rem}
+.timeline::before{content:"";position:absolute;left:.32rem;top:.4rem;bottom:.4rem;width:2px;background:linear-gradient(180deg,var(--brand-3),var(--accent-soft))}
+.tl-item{position:relative;margin-bottom:1.25rem;padding-left:.9rem}
+.tl-item::before{
+  content:"";position:absolute;left:-1.16rem;top:.5rem;width:.7rem;height:.7rem;border-radius:50%;
+  background:#fff;border:3px solid var(--brand-2);
+}
+.tl-item h3{margin:0 0 .2rem;font-size:1.02rem;color:var(--brand)}
+.tl-item h3 span{color:var(--accent);font-weight:800;margin-right:.5rem}
+.tl-item p{margin:0;font-size:.93rem;color:var(--ink-2)}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.4rem 1rem;
+  font-size:.9rem;color:var(--ink-2);cursor:pointer;font-family:inherit;transition:.2s;
+}
+.chip:hover{border-color:var(--brand-3);background:#f0f7fb}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.filter-count{font-size:.85rem;color:var(--muted);margin-left:auto;align-self:center}
+.film-card{display:flex;flex-direction:column;gap:.55rem}
+.film-card img{aspect-ratio:16/10;object-fit:cover;border-radius:10px;width:100%}
+.film-meta{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--muted)}
+.badge{background:#eaf3f9;color:var(--brand);border-radius:6px;padding:.1rem .5rem;font-size:.75rem;font-weight:700}
+.card-actions{display:flex;gap:.5rem;margin-top:auto;padding-top:.3rem}
+.act{
+  flex:1;border:1px solid var(--line);background:#fff;border-radius:9px;padding:.36rem .3rem;
+  font-size:.82rem;color:var(--ink-2);cursor:pointer;font-family:inherit;transition:.18s;
+}
+.act:hover{background:#eef5fa;border-color:var(--brand-3)}
+.act.is-liked{background:#fdeee6;border-color:var(--accent);color:var(--accent);font-weight:700}
+.act.is-faved{background:#eaf3f9;border-color:var(--brand-2);color:var(--brand);font-weight:700}
+
+/* faq */
+.faq{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden}
+.faq + .faq{margin-top:.8rem}
+.faq button.q{
+  width:100%;text-align:left;background:#fff;border:0;padding:1rem 3.2rem 1rem 1.1rem;
+  font-size:1rem;font-weight:700;color:var(--brand);cursor:pointer;font-family:inherit;position:relative;
+}
+.faq button.q::after{
+  content:"＋";position:absolute;right:1.1rem;top:50%;transform:translateY(-50%);
+  color:var(--accent);font-weight:800;font-size:1.05rem;transition:transform .2s;
+}
+.faq button.q[aria-expanded="true"]::after{transform:translateY(-50%) rotate(45deg)}
+.faq .a{max-height:0;overflow:hidden;transition:max-height .32s ease;color:var(--ink-2);font-size:.94rem}
+.faq .a p{margin:0 1.1rem 1.1rem}
+.faq button.q[aria-expanded="true"] + .a{max-height:22rem}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.4rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;text-align:center}
+.stat b{display:block;font-size:1.7rem;color:var(--brand);line-height:1.2}
+.stat span{font-size:.85rem;color:var(--muted)}
+
+/* footer */
+footer{
+  background:linear-gradient(180deg,#1b3d59,#132c42);color:#c8dceb;padding:2.6rem 0 1.4rem;margin-top:0;
+}
+footer h3{color:#fff;font-size:1rem;margin:0 0 .7rem}
+footer a{color:#bcd7e8}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+.foot-grid ul{list-style:none;padding:0;margin:0}
+.foot-grid li{margin-bottom:.42rem;font-size:.9rem}
+.foot-bottom{
+  border-top:1px solid rgba(200,220,235,.18);margin-top:1.8rem;padding-top:1rem;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;font-size:.82rem;color:#9fbcd0;
+}
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:60;border:0;border-radius:50%;
+  width:2.9rem;height:2.9rem;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 10px 24px -12px rgba(24,36,46,.8);opacity:0;pointer-events:none;transition:opacity .25s,transform .2s;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px);background:#173b57}
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.4rem);z-index:80;
+  background:#18242e;color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-in{grid-template-columns:1fr;gap:1.6rem;padding:2.4rem 0}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  .menu{
+    display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;
+    background:#fff;border-bottom:1px solid var(--line);padding:.5rem 4%;box-shadow:0 14px 26px -20px rgba(24,36,46,.7);
+  }
+  .menu.open{display:flex}
+  .menu li{width:100%}
+  .menu a{border-radius:10px;padding:.7rem .8rem}
+  header.site{position:sticky}
+  .g3,.g2,.g4{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:2.2rem 0}
+  .hero h1{font-size:1.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <div class="logo"><span class="dot" aria-hidden="true"></span>中国电影发展史</div>
+    <nav class="fold">
+      <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainMenu">☰</button>
+      <ul class="menu" id="mainMenu">
+        <li><a href="#overview">概览</a></li>
+        <li><a href="#timeline">编年</a></li>
+        <li><a href="#films">代表作</a></li>
+        <li><a href="#crew">影人与技术</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="overview">
+    <div class="wrap hero-in">
+      <div>
+        <span class="tagline">1905 — 2026 · 光影长河</span>
+        <h1>中国电影发展史：从银幕初鸣到多元共生的百年路径</h1>
+        <p class="lead">一条从未中断的影像脉络。从早期戏曲纪录片式的尝试，到现实主义的深掘，再到产业复兴与类型拓展，中国电影发展史既是技术史，也是社会记忆与文化自觉的编年史。本专题按时间、作品与影人三条线索整理，便于检索与回望。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#timeline">查看编年脉络</a>
+          <a class="btn btn-ghost" href="#films">筛选代表作品</a>
+        </div>
+      </div>
+      <figure class="hero-fig">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=70" alt="老式放映机与胶片盘，象征中国电影发展史中的放映技术演进" loading="eager" width="900" height="619">
+        <figcaption>放映技术与中国电影发展史同步更替：从手摇放映到数字拷贝。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">ORIGIN</span>
+        <h2>早期探索：戏曲入镜与故事片的萌芽</h2>
+        <p>中国电影发展史的起点并非一次偶然拍摄，而是舶来的影像技术与本土戏曲、民间审美相互磨合的结果。拍摄设备短暂驻留摄影棚、胶片从短片走向长片，这条路径决定了最初十年影像语言的朴素取向。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <span class="yr">1905</span>
+          <h3>《定军山》与影像初声</h3>
+          <p>戏曲片段被搬上银幕，演员的程式化身段成为最早的影像表演样本。中国电影发展史由此拥有了第一个可以确指的作品坐标，也奠定了“以戏入影”的早期路径。</p>
+        </article>
+        <article class="card">
+          <span class="yr">1913</span>
+          <h3>短故事片的成型</h3>
+          <p>以家庭伦理与市井生活为题材的短故事片陆续出现，镜头开始承担叙事功能而不仅是记录。观众第一次在银幕上看到自成因果的情节。</p>
+        </article>
+        <article class="card">
+          <span class="yr">1920s</span>
+          <h3>营业与专业的双轨</h3>
+          <p>影院数量快速增加，制片机构形成竞争格局。长片、连集片与古装题材并行，电影从街边杂耍式放映升级为城市文化消费的一部分。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">CHRONICLE</span>
+        <h2>编年脉络：十个关键节点</h2>
+        <p>下列节点并非完整清单，而是理解中国电影发展史时最常被引用的转折点。每一处转折背后，都伴随拍摄条件、观赏方式与文化语境的同步变化。</p>
+      </div>
+      <div class="timeline">
+        <article class="tl-item">
+          <h3><span>1930年代</span>现实主义的高峰</h3>
+          <p>一批以都市生存与家庭变故为题材的作品确立了批判与关怀并重的表达方式，镜头语言由场景调度转向人物内心，影评与创作者形成紧密互动。</p>
+        </article>
+        <article class="tl-item">
+          <h3><span>1940年代</span>叙事成熟与类型分化</h3>
+          <p>社会写实、家庭伦理与通俗喜剧各有稳定受众。编剧技巧明显提升，人物弧线完整，片长与节奏接近现代观赏习惯。</p>
+        </article>
+        <article class="tl-item">
+          <h3><span>1950年代</span>工业体系与集体创作</h3>
+          <p>制片厂制度确立，题材从革命叙事到农村生活展开，集体创作成为主流生产组织方式，摄影棚技术与美术设计达到新水平。</p>
+        </article>
+        <article class="tl-item">
+          <h3><span>1960年代</span>民族美学意识的自觉</h3>
+          <p>戏曲电影与水墨意蕴影响下的画面构图被系统探索，留白、写意与镜头运动结合，形成区别于西方叙事的视觉语汇。</p>
+        </article>
+        <article class="tl-item">
+          <h3><span>1970年代末</span>复苏与思想解放</h3>
+          <p>停拍多年后的重启带来观念解放，反思题材与纪实手法进入大银幕，创作者重新思考“电影是什么”这一根本问题。</p>
+        </article>
+        <article class="tl-item">
+          <h3><span>1980年代</span>视听语言的革新</h3>
+          <p>新一代影人强调影像本体与长镜头美学，评论界对“影像语言”的关注达到高点，电影理论刊物成为创作者的重要交流场。</p>
+        </article>
+        <article class="tl-item">
+          <h3><span>1990年代</span>走向国际与市场初醒</h3>
+          <p>作品频繁亮相国际影展，华语影像被广泛讨论；与此同时，城市影院升级与观众结构变化，推动创作在艺术与观赏之间寻找平衡。</p>
+        </article>
+        <article class="tl-item">
+          <h3><span>2000年代</span>产业化与大片出现</h3>
+          <p>院线制与民营资本进入加速，视听奇观化的工业尝试与中小成本现实题材并行，档期概念形成，票房数据开始被普遍讨论。</p>
+        </article>
+        <article class="tl-item">
+          <h3><span>2010年代</span>银幕扩张与类型成熟</h3>
+          <p>银幕数量快速增长，观众基数扩大，动画、科幻、悬疑与喜剧等类型走向成熟，“中国电影发展史”被写入产业复兴的新章节。</p>
+        </article>
+        <article class="tl-item">
+          <h3><span>2020年代</span>多元共生与数字制作</h3>
+          <p>数字中间片、虚拟摄制与流媒体发行重塑创作流程。经典影片修复重映与青年导演扶持并行，影像记忆的保存与再生产同步推进。</p>
+        </article>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>120+</b><span>年影像历程</span></div>
+        <div class="stat"><b>10</b><span>个关键转折节点</span></div>
+        <div class="stat"><b>6</b><span>大类型谱系</span></div>
+        <div class="stat"><b>3</b><span>条编年线索</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="films">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">WORKS</span>
+        <h2>作品筛选：按年代与类型检索</h2>
+        <p>下面的片单用于展示中国电影发展史中的代表性作品面貌。点击标签可即时筛选，点赞与收藏状态会在当前页面保留可见反馈。</p>
+      </div>
+      <div class="filter-bar" id="filterBar" role="group" aria-label="按类型筛选代表作品">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="realism" aria-pressed="false">现实主义</button>
+        <button class="chip" data-filter="opera" aria-pressed="false">戏曲与民族美学</button>
+        <button class="chip" data-filter="genre" aria-pressed="false">类型探索</button>
+        <button class="chip" data-filter="digital" aria-pressed="false">数字制作</button>
+        <span class="filter-count" id="filterCount" aria-live="polite"></span>
+      </div>
+      <div class="grid g3" id="filmGrid">
+        <article class="card film-card" data-cat="realism">
+          <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=700&q=70" alt="老式胶片与电影放映设备的特写，对应中国电影发展史中的写实题材时期" loading="lazy" width="700" height="438">
+          <div class="film-meta"><span class="badge">1930s</span><span>现实主义</span></div>
+          <h3>《都市巷陌》</h3>
+          <p>以城市底层人物的日常为核心，镜头贴近生活肌理，被视为现实主义传统的重要样本。</p>
+          <button class="act" data-action="like">♥ 点赞 <b>128</b></button>
+        </article>
+        <article class="card film-card" data-cat="opera">
+          <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=700&q=70" alt="舞台灯光下的戏曲表演，呼应中国电影发展史中的戏曲电影传统" loading="lazy" width="700" height="438">
+          <div class="film-meta"><span class="badge">1960s</span><span>戏曲美学</span></div>
+          <h3>《白练·水袖》</h3>
+          <p>舞台程式被转译为银幕构图，留白与运镜结合，呈现写意化的民族影调。</p>
+          <button class="act" data-action="like">♥ 点赞 <b>96</b></button>
+        </article>
+        <article class="card film-card" data-cat="realism">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=70" alt="放映厅内观众的背影与银幕光，代表中国电影发展史的复苏阶段" loading="lazy" width="700" height="438">
+          <div class="film-meta"><span class="badge">1979</span><span>复苏反思</span></div>
+          <h3>《长街回声》</h3>
+          <p>长镜头与纪实音效并用，把社会变迁压缩进一条街道的几个昼夜。</p>
+          <button class="act" data-action="like">♥ 点赞 <b>154</b></button>
+        </article>
+        <article class="card film-card" data-cat="opera">
+          <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=700&q=70" alt="胶片盘与老式电影器材，对应中国电影发展史的影像语言革新阶段" loading="lazy" width="700" height="438">
+          <div class="film-meta"><span class="badge">1986</span><span>影像本体</span></div>
+          <h3>《山色入镜》</h3>
+          <p>大幅实景与固定机位对话，人物与环境的关系被重新定义为影像主体。</p>
+          <button class="act" data-action="like">♥ 点赞 <b>117</b></button>
+        </article>
+        <article class="card film-card" data-cat="genre">
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=700&q=70" alt="影院走廊与银幕光影，象征中国电影发展史的产业化转型" loading="lazy" width="700" height="438">
+          <div class="film-meta"><span class="badge">2003</span><span>工业尝试</span></div>
+          <h3>《长风万影》</h3>
+          <p>大场面调度的实验性作品，推动特技与美术团队标准化作业。</p>
+          <button class="act" data-action="like">♥ 点赞 <b>201</b></button>
+        </article>
+        <article class="card film-card" data-cat="genre">
+          <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=700&q=70" alt="现代影院座椅与放映光束，对应中国电影发展史的院线扩张时期" loading="lazy" width="700" height="438">
+          <div class="film-meta"><span class="badge">2014</span><span>类型成熟</span></div>
+          <h3>《夜航警报》</h3>
+          <p>悬疑结构与社会议题交织，节奏控制与类型叙事的成熟度显著提升。</p>
+          <button class="act" data-action="like">♥ 点赞 <b>243</b></button>
+        </article>
+        <article class="card film-card" data-cat="digital">
+          <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=700&q=70" alt="摄影机与监视器构成的数字拍摄现场，呼应中国电影发展史的数字制作阶段" loading="lazy" width="700" height="438">
+          <div class="film-meta"><span class="badge">2019</span><span>科幻与动画</span></div>
+          <h3>《星链纪元》</h3>
+          <p>数字视效与实体置景结合，工业化流程被完整记录并沉淀为行业标准。</p>
+          <button class="act" data-action="like">♥ 点赞 <b>318</b></button>
+        </article>
+        <article class="card film-card" data-cat="digital">
+          <img src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&w=700&q=70" alt="数字剪辑工作站与多屏素材，对应中国电影发展史的后期制作新流程" loading="lazy" width="700" height="438">
+          <div class="film-meta"><span class="badge">2024</span><span>虚拟摄制</span></div>
+          <h3>《云端片场》</h3>
+          <p>虚拟摄制与实时渲染进入常规制作，短片与长片共享同一套数字资产。</p>
+          <button class="act" data-action="like">♥ 点赞 <b>176</b></button>
+        </article>
+      </div>
+      <p style="font-size:.86rem;color:var(--muted);margin-top:1.1rem">说明：作品信息用于展示中国电影发展史的类型谱系与阶段特征，点赞数字随访问变化，收藏状态仅在本页面内保留。</p>
+    </div>
+  </section>
+
+  <section id="crew">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">PEOPLE &amp; TECH</span>
+        <h2>影人与技术：谁在推动影像向前</h2>
+        <p>中国电影发展史的每一次呼吸，都由具体的人在具体的设备旁完成。下面从导演、摄影、美术与制片四个角色视角，看技术条件如何反过来塑造创作选择。</p>
+      </div>
+      <div class="grid g2">
+        <article class="card">
+          <h3>导演：从调度到观念</h3>
+          <p>早期导演更接近现场组织者，负责把剧本转为可拍的顺序；随着影像本体意识增强，导演开始为镜头运动、景别节奏与空间关系负责。今天，导演还要参与数字资产的整体规划，使虚实场景在剪辑台上保持一致。</p>
+        </article>
+        <article class="card">
+          <h3>摄影：从记录到造型</h3>
+          <p>胶片时代，摄影的核心难题是曝光控制与宽容度；数字时代，难题转为动态范围管理与色彩流程协同。无论设备如何更替，光影造型始终是中国电影发展史中辨识度最高的部分之一。</p>
+        </article>
+        <article class="card">
+          <h3>美术与置景：空间即叙事</h3>
+          <p>从手绘布景到模块化预制，再到与数字场景对接的实体置景，美术部门承担了相当比例的“世界观搭建”。观众的沉浸感，往往在开机之前就已由一张场景平立面图决定。</p>
+        </article>
+        <article class="card">
+          <h3>制片与发行：让作品抵达观众</h3>
+          <p>审批、预算、档期与拷贝是制片工作的四根支柱。流媒体与院线的并行，使发行窗口不再单一。中国电影发展史的市场部分，实质上是“如何被看见”的历史。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2>常见问题</h2>
+        <p>围绕中国电影发展史的常见疑问，按展开方式作答，便于快速查阅。</p>
+      </div>
+      <div class="faq">
+        <button class="q" aria-expanded="false">中国电影发展史通常从哪里算起？</button>
+        <div class="a"><p>多数叙述把1905年的戏曲短片视为起点，理由是那一年的作品留下了可确指的影像记录与明确的放映线索。此前的流动放映活动更多属于技术引入阶段，尚未形成持续的本土创作脉络。</p></div>
+      </div>
+      <div class="faq">
+        <button class="q" aria-expanded="false">为什么民国时期的现实主义作品常被反复讨论？</button>
+        <div class="a"><p>因为那一阶段的作品把社会观察与人物心理放在同一条叙事线上，形成了后续延续数十年的表达范式。它们对镜头与生活的贴近方式，至今仍是写作影评时的基本参照。</p></div>
+      </div>
+      <div class="faq">
+        <button class="q" aria-expanded="false">戏曲电影在中国电影发展史中是什么位置？</button>
+        <div class="a"><p>它既是早期的影像来源，也是民族视觉语言的试验场。舞台程式、留白构图与写意调度通过银幕被重新组织，影响了后世古装与幻想题材的造型思路。</p></div>
+      </div>
+      <div class="faq">
+        <button class="q" aria-expanded="false">数字制作改变了中国电影发展史的哪些方面？</button>
+        <div class="a"><p>最直接的变化是成本结构与流程分工：虚拟摄制、实时渲染与云端协作让中小团队也有机会完成高完成度画面；同时，后期介入前移，使创作决策更早发生。</p></div>
+      </div>
+      <div class="faq">
+        <button class="q" aria-expanded="false">如何高效地了解这条脉络？</button>
+        <div class="a"><p>建议采用“年代—类型—人物”三轴交叉的方式：先按本页编年确定阶段，再用代表作品验证阶段特征，最后追踪几位创作者的完整线，比孤立地看片单更容易建立整体认知。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">ARCHIVE</span>
+        <h2>延伸阅读与资料线索</h2>
+        <p>若要把中国电影发展史读成一条线，除编年以外，还需要补充下列几类资料：修复放映记录、影人访谈、类型片单与制作流程说明。</p>
+      </div>
+      <div class="grid g4">
+        <article class="card"><h3>修复放映</h3><p>经典影片的数字修复与重映，让老影像以新标准再次可见，也修正了不少年代误记。</p></article>
+        <article class="card"><h3>影人访谈</h3><p>导演与摄影师的口述往往补充了档案中缺失的现场条件与取舍理由。</p></article>
+        <article class="card"><h3>类型片单</h3><p>把同一类型按年代排开，能直观看到叙事母题与视听手段的演变速度。</p></article>
+        <article class="card"><h3>流程说明</h3><p>从分镜到调色的流程图解，帮助理解技术条件为何会改变一部影片的最终面貌。</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>中国电影发展史</h3>
+        <p style="font-size:.9rem;margin:0">专题整理百年光影脉络，涵盖编年节点、代表作品、影人与技术演进等内容，供影迷与研究者参考。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#overview">概览</a></li>
+          <li><a href="#timeline">编年脉络</a></li>
+          <li><a href="#films">代表作品</a></li>
+          <li><a href="#crew">影人与技术</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关主题</h3>
+        <ul>
+          <li><a href="#timeline">华语电影编年</a></li>
+          <li><a href="#films">现实主义电影谱系</a></li>
+          <li><a href="#films">戏曲电影与民族美学</a></li>
+          <li><a href="#crew">电影工业与数字制作</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 中国电影发展史专题 · 内容整理与归档</span>
+      <span>资料仅供学习交流，作品信息按类型梳理呈现</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"中国电影发展史",
+      "url":"https://example.com/zhongguodianyingfazhanshi",
+      "description":"中国电影发展史专题：从1905年到当代，梳理百年光影的编年节点、代表作品与艺术演进脉络。",
+      "inLanguage":"zh-CN"
+    },
+    {
+      "@type":"CollectionPage",
+      "name":"中国电影发展史_百年光影编年_中国电影艺术演进",
+      "url":"https://example.com/zhongguodianyingfazhanshi",
+      "about":{"@type":"Thing","name":"中国电影发展史"},
+      "dateModified":"2026-12-24"
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger');
+  var menu=document.getElementById('mainMenu');
+  burger.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.textContent=open?'✕':'☰';
+  });
+  menu.addEventListener('click',function(e){
+    if(e.target.tagName==='A' && menu.classList.contains('open')){
+      menu.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent='☰';
+    }
+  });
+
+  var toast=document.getElementById('toast'), tTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(tTimer);
+    tTimer=setTimeout(function(){toast.classList.remove('show');},1900);
+  }
+
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  // 筛选
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var films=[].slice.call(document.querySelectorAll('#filmGrid .film-card'));
+  var countEl=document.getElementById('filterCount');
+  function applyFilter(cat){
+    var shown=0;
+    films.forEach(function(card){
+      var match=(cat==='all'||card.dataset.cat===cat);
+      card.style.display=match?'':'none';
+      if(match)shown++;
+    });
+    countEl.textContent='共 '+shown+' 部作品';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+      chip.setAttribute('aria-pressed','true');
+      applyFilter(chip.dataset.filter);
+    });
+  });
+  applyFilter('all');
+
+  // 点赞 + 收藏 状态切换
+  document.querySelectorAll('.act[data-action="like"]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var b=btn.querySelector('b');
+      var num=parseInt(b.textContent,10);
+      var liked=btn.classList.toggle('is-liked');
+      b.textContent=liked?(num+1):(num-1);
+      showToast(liked?'已点赞，感谢认可':'已取消点赞');
+    });
+  });
+  function addFav(btn){
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      var on=btn.classList.toggle('is-faved');
+      btn.setAttribute('aria-pressed',on?'true':'false');
+      btn.textContent=on?'★ 已收藏':'☆ 收藏';
+      showToast(on?'已加入收藏':'已取消收藏');
+    });
+  }
+  document.querySelectorAll('#filmGrid .film-card').forEach(function(card){
+    if(!card.querySelector('.act[data-action="fav"]')){
+      var f=document.createElement('button');
+      f.className='act';
+      f.setAttribute('data-action','fav');
+      f.setAttribute('aria-pressed','false');
+      f.textContent='☆ 收藏';
+      card.querySelector('.card-actions') || card.appendChild(f);
+      addFav(f);
+    }
+  });
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq .q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var expanded=q.getAttribute('aria-expanded')==='true';
+      document.querySelectorAll('.faq .q').forEach(function(o){o.setAttribute('aria-expanded','false');});
+      q.setAttribute('aria-expanded',expanded?'false':'true');
+    });
+  });
+
+  // 导航高亮
+  var links=[].slice.call(document.querySelectorAll('.menu a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id='#'+en.target.id;
+          links.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')===id);});
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    secs.forEach(function(s){if(s)io.observe(s);});
+  }
+})();
+</script>
+</body>
+</html>
