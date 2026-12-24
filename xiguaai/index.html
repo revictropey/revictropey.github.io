@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>西瓜ai官网_西瓜AI智能创作平台_西瓜AI在线写作工具</title>
+<meta name="description" content="西瓜ai官网是西瓜AI智能创作平台官方入口，提供AI写作、智能改写、文本润色与内容方案，助力个人创作者与企业高效产出优质中文内容。">
+<meta name="keywords" content="西瓜ai官网,西瓜AI,AI写作,智能创作平台,AI文本工具">
+<meta name="author" content="西瓜AI">
+<meta property="og:title" content="西瓜ai官网_西瓜AI智能创作平台_西瓜AI在线写作工具">
+<meta property="og:description" content="西瓜ai官网，一站式AI写作与内容创作平台，支持智能改写、润色、提纲生成与多场景文案输出。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.xiguai.example/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "西瓜ai官网",
+  "alternateName": "西瓜AI",
+  "url": "https://www.xiguai.example/",
+  "description": "西瓜AI智能创作平台官方站点，提供AI写作、智能改写与内容优化服务。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "西瓜AI",
+    "url": "https://www.xiguai.example/"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#0f8f6d;
+  --brand-dark:#0a6b51;
+  --brand-light:#e6f6f1;
+  --accent:#f2773f;
+  --ink:#13241f;
+  --ink-soft:#4b635c;
+  --line:#d8e6e1;
+  --bg:#f5faf8;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 30px rgba(15,143,109,.10);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;font-weight:700;}
+h1{font-size:clamp(1.6rem,4.2vw,2.6rem);}
+h2{font-size:clamp(1.3rem,2.8vw,1.9rem);}
+h3{font-size:clamp(1.05rem,2vw,1.25rem);}
+p{margin:0 0 1em;}
+ul{margin:0;padding-left:1.2em;}
+
+.wrap{width:min(1180px,92vw);margin-inline:auto;}
+
+/* 顶部条 */
+.topbar{
+  background:var(--brand-dark);
+  color:#dff5ee;
+  font-size:.82rem;
+  padding:.5rem 0;
+}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:space-between;align-items:center;}
+
+/* 导航 */
+header.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{display:flex;align-items:center;gap:.55rem;font-size:1.28rem;font-weight:800;letter-spacing:.5px;color:var(--brand-dark);}
+.logo .mark{
+  width:2rem;height:2rem;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#4fd1a5,#0f8f6d 62%,#0a6b51);
+  box-shadow:inset -4px -6px 8px rgba(0,0,0,.16);
+  flex:none;
+}
+.nav-links{display:flex;align-items:center;gap:.25rem;list-style:none;margin:0;padding:0;}
+.nav-links a{
+  display:block;padding:.5rem .8rem;border-radius:10px;font-size:.94rem;color:var(--ink-soft);
+  transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--brand-light);color:var(--brand-dark);outline:none;}
+.nav-toggle{
+  display:none;background:var(--brand-light);border:1px solid var(--line);border-radius:10px;
+  width:2.7rem;height:2.7rem;cursor:pointer;align-items:center;justify-content:center;
+}
+.nav-toggle span{display:block;width:1.15rem;height:2px;background:var(--brand-dark);margin:2px auto;border-radius:2px;transition:.25s;}
+
+/* 按钮 */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.72rem 1.4rem;border-radius:999px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .2s,color .2s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(15,143,109,.28);}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--brand-dark);}
+.btn-ghost:hover{border-color:var(--brand);background:var(--brand-light);}
+.btn:focus-visible{outline:3px solid rgba(15,143,109,.35);outline-offset:2px;}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 88% 12%,rgba(242,119,63,.13),transparent 46%),
+    linear-gradient(160deg,#e9f7f2 0%,#f5faf8 55%,#ffffff 100%);
+  padding:clamp(2.2rem,6vw,4.6rem) 0 clamp(2rem,5vw,3.6rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;}
+.hero h1 span{color:var(--brand);}
+.hero-lead{font-size:clamp(1rem,1.6vw,1.12rem);color:var(--ink-soft);max-width:56ch;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem;}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem 2.4rem;margin-top:2rem;padding-top:1.4rem;border-top:1px dashed var(--line);}
+.hero-stats b{display:block;font-size:1.5rem;color:var(--brand-dark);line-height:1.2;}
+.hero-stats span{font-size:.86rem;color:var(--ink-soft);}
+.hero-card{
+  background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:1.3rem;
+  border:1px solid var(--line);transform:rotate(-1.2deg);
+}
+.hero-card .bar{display:flex;gap:.4rem;margin-bottom:.9rem;}
+.hero-card .bar i{width:.7rem;height:.7rem;border-radius:50%;background:var(--line);display:block;}
+.hero-card .bar i:first-child{background:var(--accent);}
+.hero-card .bar i:nth-child(2){background:#f5c451;}
+.hero-card .bar i:nth-child(3){background:var(--brand);}
+.hero-card p{font-size:.9rem;color:var(--ink-soft);margin-bottom:.7rem;}
+.chip{
+  display:inline-block;padding:.28rem .7rem;border-radius:999px;font-size:.78rem;
+  background:var(--brand-light);color:var(--brand-dark);border:1px solid #c6e9dd;
+  margin:.2rem .2rem 0 0;
+}
+
+/* 通用 section */
+section{padding:clamp(2.4rem,5.5vw,4.2rem) 0;}
+.sec-head{max-width:70ch;margin-bottom:clamp(1.4rem,3vw,2.2rem);}
+.sec-head .kicker{color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:.12em;}
+.sec-head p{color:var(--ink-soft);}
+.alt{background:#ffffff;}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.2rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bfe6d9;}
+.card .ico{
+  width:2.7rem;height:2.7rem;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),#3fc79b);color:#fff;font-weight:800;font-size:1rem;
+  margin-bottom:.9rem;
+}
+.card p{font-size:.92rem;color:var(--ink-soft);margin-bottom:0;}
+.card h3{margin-bottom:.5rem;}
+
+/* 场景筛选 */
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.4rem;}
+.filter-btn{
+  padding:.5rem 1.05rem;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--ink-soft);cursor:pointer;font-size:.88rem;transition:.2s;
+}
+.filter-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.filter-btn.active,.filter-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+.filter-search{
+  flex:1 1 220px;min-width:180px;padding:.5rem .9rem;border-radius:999px;
+  border:1px solid var(--line);font-size:.9rem;background:#fff;color:var(--ink);
+}
+.filter-search:focus{outline:2px solid rgba(15,143,109,.35);border-color:var(--brand);}
+.scene-card{display:flex;flex-direction:column;}
+.scene-card .tag{font-size:.76rem;color:var(--brand-dark);background:var(--brand-light);padding:.15rem .6rem;border-radius:6px;align-self:flex-start;margin-bottom:.7rem;}
+.scene-card .meta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:1rem;font-size:.8rem;color:var(--ink-soft);}
+.like-btn{
+  margin-top:auto;display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);
+  background:#fff;border-radius:999px;padding:.35rem .8rem;font-size:.82rem;color:var(--ink-soft);
+  cursor:pointer;transition:.2s;
+}
+.like-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.like-btn.liked{background:var(--brand-light);border-color:var(--brand);color:var(--brand-dark);font-weight:600;}
+.empty-tip{display:none;padding:1.4rem;border:1px dashed var(--line);border-radius:var(--radius);color:var(--ink-soft);text-align:center;}
+
+/* 流程 */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:step;}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;position:relative;transition:.25s;}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.step::before{
+  counter-increment:step;content:counter(step,decimal-leading-zero);
+  display:block;font-size:1.6rem;font-weight:800;color:#cfe9e1;margin-bottom:.4rem;
+}
+.step p{font-size:.9rem;color:var(--ink-soft);margin:0;}
+
+/* 数据/口碑 */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.quote{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;position:relative;}
+.quote::before{content:"“";position:absolute;top:.1rem;right:1rem;font-size:3rem;color:#e0f0ea;font-family:Georgia,serif;}
+.quote p{font-size:.93rem;color:var(--ink-soft);}
+.quote .who{font-size:.85rem;color:var(--brand-dark);font-weight:700;margin:0;}
+
+/* FAQ */
+.faq-list{display:grid;gap:.75rem;}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.2rem;font-size:.98rem;font-weight:600;
+  color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{background:var(--brand-light);}
+.faq-q .plus{flex:none;font-weight:700;color:var(--brand);transition:transform .25s;}
+.faq-item.open .plus{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem;}
+.faq-a p{padding-bottom:1rem;font-size:.92rem;color:var(--ink-soft);margin:0;}
+.faq-item.open .faq-a{max-height:340px;}
+
+/* 联系/CTA */
+.cta-box{
+  background:linear-gradient(135deg,var(--brand-dark),#12a37c 60%,#2cbf93);
+  color:#eafff8;border-radius:24px;padding:clamp(1.8rem,4vw,3rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+  box-shadow:0 18px 40px rgba(10,107,81,.22);
+}
+.cta-box h2{color:#fff;}
+.cta-box p{color:#d6f3ea;margin-bottom:1rem;}
+.contact-list{list-style:none;padding:0;margin:0;display:grid;gap:.5rem;font-size:.92rem;color:#d6f3ea;}
+.contact-list li b{color:#fff;}
+.copy-btn{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4);}
+.copy-btn:hover{background:rgba(255,255,255,.28);}
+
+/* 页脚 */
+footer.site-footer{background:#0b1f1a;color:#a8c9bf;padding:2.6rem 0 1.4rem;font-size:.9rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;}
+footer h3{color:#e6f6f1;font-size:1rem;margin-bottom:.8rem;}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;}
+footer a:hover{color:#5ed3ab;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:1.8rem;padding-top:1rem;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:space-between;font-size:.82rem;color:#7ea79b;}
+
+/* 回到顶部 */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;font-weight:700;
+  box-shadow:0 8px 20px rgba(15,143,109,.35);opacity:0;pointer-events:none;transition:.3s;z-index:70;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{background:var(--brand-dark);transform:translateY(-3px);}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:#13241f;color:#eafff8;padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:.3s;z-index:90;box-shadow:0 10px 24px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-card{transform:none;}
+  .grid-4{grid-template-columns:repeat(2,1fr);}
+  .steps{grid-template-columns:repeat(2,1fr);}
+  .quotes{grid-template-columns:1fr;}
+  .cta-box{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex;flex-direction:column;}
+  .nav-links{
+    position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:stretch;
+    border-bottom:1px solid var(--line);padding:.6rem .8rem 1rem;gap:.2rem;
+    max-height:0;overflow:hidden;opacity:0;transition:max-height .3s ease,opacity .25s ease;box-shadow:var(--shadow);
+  }
+  .nav-links.open{max-height:420px;opacity:1;}
+  .nav-links a{padding:.7rem .8rem;}
+  .grid-3,.grid-2,.grid-4{grid-template-columns:1fr;}
+  .steps{grid-template-columns:1fr;}
+  .hero-stats{gap:1.2rem 1.8rem;}
+  .footer-grid{grid-template-columns:1fr;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>西瓜AI · 让每一次中文表达更从容</span>
+    <span>平台服务时间：每日 08:00 – 24:00</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="西瓜ai官网 首页">
+      <span class="mark" aria-hidden="true"></span>
+      <span>西瓜AI</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#capability">核心能力</a></li>
+        <li><a href="#scenes">创作场景</a></li>
+        <li><a href="#process">使用流程</a></li>
+        <li><a href="#voices">用户口碑</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系入口</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>西瓜ai官网 · <span>中文智能创作</span>的新日常</h1>
+        <p class="hero-lead">西瓜AI 是面向中文写作者的智能内容平台。无论是公众号选题、产品说明、会议纪要还是短视频脚本，从提纲到成稿都能在同一工作台里完成。我们相信，工具的价值在于把时间还给思考。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#scenes">查看创作场景</a>
+          <a class="btn btn-ghost" href="#contact">获取使用方式</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>120万+</b><span>累计生成中文片段</span></div>
+          <div><b>36</b><span>内置中文写作模板</span></div>
+          <div><b>4.8/5</b><span>用户满意度评分</span></div>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="西瓜AI工作台示意">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p><strong>创作指令：</strong>为一家社区书店写一段开业文案，语气温和，控制在 120 字。</p>
+        <p><strong>西瓜AI 返回：</strong>一家开在街角的书店，愿在傍晚的灯下，为你留一页慢下来读的书。开卷未必远行，却总有所得。</p>
+        <div>
+          <span class="chip">语气可调</span>
+          <span class="chip">长度可控</span>
+          <span class="chip">一键改写</span>
+          <span class="chip">中文语感优化</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 核心能力 -->
+  <section id="capability" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">CORE CAPABILITY</div>
+        <h2>西瓜AI 的四项核心写作能力</h2>
+        <p>从思路梳理到措辞打磨，西瓜AI 覆盖中文写作的关键环节，帮助团队把零散想法整理成可直接使用的文本。</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card">
+          <div class="ico" aria-hidden="true">提</div>
+          <h3>智能提纲生成</h3>
+          <p>输入主题与读者对象，西瓜AI 会给出层次分明的结构建议，并标注每一节的写作要点，减少反复推翻重写的成本。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">写</div>
+          <h3>多体裁成稿</h3>
+          <p>支持观点文、说明文、活动通知、产品介绍、脚本等多种中文体裁，可在同一篇内容中切换语气与篇幅。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">改</div>
+          <h3>语言润色与改写</h3>
+          <p>针对口语化、冗长、重复等问题给出替换建议，保留原意的前提下让句子更短、更准、更易读。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">校</div>
+          <h3>一致性检查</h3>
+          <p>统一称谓、术语与数字格式，帮助长文在多人协作时保持风格一致，降低校对返工。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 创作场景 + 筛选 + 点赞 -->
+  <section id="scenes">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">SCENARIOS</div>
+        <h2>西瓜AI 常见的创作场景</h2>
+        <p>按用途筛选卡片，或直接输入关键词查看匹配的场景说明。点击卡片右下角的“有用”可标记你常用的场景。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="场景筛选">
+        <input class="filter-search" id="sceneSearch" type="search" placeholder="搜索场景，例如：公众号、会议、详情页" aria-label="搜索创作场景">
+        <button class="filter-btn active" data-cat="all" aria-pressed="true">全部</button>
+        <button class="filter-btn" data-cat="media" aria-pressed="false">新媒体</button>
+        <button class="filter-btn" data-cat="biz" aria-pressed="false">商务办公</button>
+        <button class="filter-btn" data-cat="edu" aria-pressed="false">教育学习</button>
+        <button class="filter-btn" data-cat="life" aria-pressed="false">生活记录</button>
+      </div>
+
+      <div class="grid grid-3" id="sceneGrid">
+
+        <article class="card scene-card" data-cat="media" data-keys="公众号 推文 头条 标题 排版">
+          <span class="tag">新媒体</span>
+          <h3>公众号选题与成稿</h3>
+          <p>从读者画像出发生成选题清单，再扩展为分段清晰的推文初稿，标题与摘要同步给出多个备选。</p>
+          <div class="meta">
+            <span>常用时长 8 分钟</span>
+            <button class="like-btn" type="button" data-count="218">有用 <b>218</b></button>
+          </div>
+        </article>
+
+        <article class="card scene-card" data-cat="media" data-keys="短视频 脚本 分镜 口播">
+          <span class="tag">新媒体</span>
+          <h3>短视频口播脚本</h3>
+          <p>为四十秒以内的短视频设计开场钩子、主体分层与结尾引导，台词长度贴合实际语速。</p>
+          <div class="meta">
+            <span>常用时长 5 分钟</span>
+            <button class="like-btn" type="button" data-count="164">有用 <b>164</b></button>
+          </div>
+        </article>
+
+        <article class="card scene-card" data-cat="biz" data-keys="会议 纪要 总结 提炼 待办">
+          <span class="tag">商务办公</span>
+          <h3>会议纪要与待办提炼</h3>
+          <p>把零散发言整理为议题、结论、负责人与截止时间四个部分，会后即可直接发出。</p>
+          <div class="meta">
+            <span>常用时长 3 分钟</span>
+            <button class="like-btn" type="button" data-count="301">有用 <b>301</b></button>
+          </div>
+        </article>
+
+        <article class="card scene-card" data-cat="biz" data-keys="产品 详情页 卖点 说明 电商">
+          <span class="tag">商务办公</span>
+          <h3>产品详情页文案</h3>
+          <p>基于参数表提炼卖点层级，输出首屏主张、核心卖点与场景化描述，避免堆砌无效定语。</p>
+          <div class="meta">
+            <span>常用时长 10 分钟</span>
+            <button class="like-btn" type="button" data-count="189">有用 <b>189</b></button>
+          </div>
+        </article>
+
+        <article class="card scene-card" data-cat="edu" data-keys="教学 教案 课件 讲解 知识点">
+          <span class="tag">教育学习</span>
+          <h3>知识点讲解与教案</h3>
+          <p>把复杂概念拆成生活化例子与逐步引导问题，适合课堂讲解、学习笔记与复习提纲。</p>
+          <div class="meta">
+            <span>常用时长 7 分钟</span>
+            <button class="like-btn" type="button" data-count="142">有用 <b>142</b></button>
+          </div>
+        </article>
+
+        <article class="card scene-card" data-cat="edu" data-keys="阅读 笔记 书评 提炼 分享">
+          <span class="tag">教育学习</span>
+          <h3>读书笔记与书评框架</h3>
+          <p>按照观点、论证、个人延伸三层结构整理阅读感受，让分享型文字既有温度也有条理。</p>
+          <div class="meta">
+            <span>常用时长 6 分钟</span>
+            <button class="like-btn" type="button" data-count="97">有用 <b>97</b></button>
+          </div>
+        </article>
+
+        <article class="card scene-card" data-cat="life" data-keys="探店 游记 生活 记录 分享">
+          <span class="tag">生活记录</span>
+          <h3>探店与慢生活记录</h3>
+          <p>把一段体验写成可读的叙事，保留细节与情绪，同时避免空洞的评价式表达。</p>
+          <div class="meta">
+            <span>常用时长 4 分钟</span>
+            <button class="like-btn" type="button" data-count="76">有用 <b>76</b></button>
+          </div>
+        </article>
+
+        <article class="card scene-card" data-cat="biz" data-keys="邮件 通知 沟通 回复 职场">
+          <span class="tag">商务办公</span>
+          <h3>职场邮件与回复</h3>
+          <p>根据收件人角色调整措辞分寸，给出正式与简洁两种版本，附上可替换的礼貌用语。</p>
+          <div class="meta">
+            <span>常用时长 3 分钟</span>
+            <button class="like-btn" type="button" data-count="233">有用 <b>233</b></button>
+          </div>
+        </article>
+
+        <article class="card scene-card" data-cat="media" data-keys="社区 运营 话题 互动 招募">
+          <span class="tag">新媒体</span>
+          <h3>社群话题与运营文案</h3>
+          <p>设计可持续的讨论话题，配合轻量互动句，提高群内参与度而不显得刻意推销。</p>
+          <div class="meta">
+            <span>常用时长 5 分钟</span>
+            <button class="like-btn" type="button" data-count="128">有用 <b>128</b></button>
+          </div>
+        </article>
+
+      </div>
+      <div class="empty-tip" id="emptyTip">没有找到匹配的场景，换个关键词试试，例如“会议”或“脚本”。</div>
+    </div>
+  </section>
+
+  <!-- 使用流程 -->
+  <section id="process" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">WORKFLOW</div>
+        <h2>四个步骤，完成一篇中文初稿</h2>
+        <p>西瓜AI 的界面按照真实写作顺序排列，不需要学习复杂指令，把注意力留给内容本身。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>明确目标</h3>
+          <p>先确定写给谁、发在哪里、希望对方读完做什么。目标越清晰，生成结果越贴近可直接使用的状态。</p>
+        </article>
+        <article class="step">
+          <h3>选择体裁</h3>
+          <p>从模板里挑一个最接近的体裁，再补充关键信息与真实素材，让模型在正确的框架内展开。</p>
+        </article>
+        <article class="step">
+          <h3>生成与调整</h3>
+          <p>对不满意的段落单独重写，或调整语气与篇幅。每一轮修改都会保留上下文，避免前后脱节。</p>
+        </article>
+        <article class="step">
+          <h3>校对定稿</h3>
+          <p>使用一致性检查统一称谓与数字格式，确认事实信息后即可复制导出，进入发布流程。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 用户口碑 -->
+  <section id="voices">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">VOICES</div>
+        <h2>来自不同写作者的反馈</h2>
+        <p>他们把西瓜AI 当作写作的起跑器，而不是替代品。</p>
+      </div>
+      <div class="quotes">
+        <article class="quote">
+          <p>过去整理一次部门会议纪要要半小时，现在十分钟内就能把结论和待办拉出来，格式还统一。最省时间的是不用再反复改称谓。</p>
+          <p class="who">—— 林工 · 制造业项目管理</p>
+        </article>
+        <article class="quote">
+          <p>我做本地文化活动的小型公众号，选题常常卡住。西瓜AI 给的多个标题方向很实用，我会从中挑一个再自己改，效率高很多。</p>
+          <p class="who">—— 周女士 · 城市文化活动运营</p>
+        </article>
+        <article class="quote">
+          <p>教案里的例子总是不够生活化。用西瓜AI 把知识点转成提问链之后，课堂互动的节奏明显顺了，学生也更容易跟上。</p>
+          <p class="who">—— 陈老师 · 中学语文教师</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">FAQ</div>
+        <h2>关于西瓜AI 的常见问题</h2>
+        <p>点击问题即可展开答案，了解更多使用细节。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">西瓜AI 适合哪些写作任务？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>西瓜AI 面向中文写作，覆盖提纲生成、成稿扩写、语言润色、格式统一等环节。适合新媒体内容、商务文档、教学材料和日常记录等场景，尤其适合把零散信息整理成结构化文本。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">生成的内容还需要人工修改吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>建议保留人工环节。西瓜AI 提供的是可直接编辑的初稿与建议，涉及事实、数据、引用与专有名词时，请以原始资料为准进行核对，这样既能保证效率，也能保证准确。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">可以调整语气和篇幅吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。在生成或改写时用自然语言说明需求，例如“更正式”“控制在两百字内”“面向新用户”等，西瓜AI 会据此调整表达方式与结构密度。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">多人协作时风格如何保持一致？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>团队可以先固定一份常用术语表与称谓规则，再借助一致性检查统一格式与用词。长文分工写作时，把同一份风格说明带入每次生成，能显著减少后续统稿的工作量。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">在哪里可以获得使用支持？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>通过本页下方的联系入口提交需求即可，我们会在服务时间内回复，并提供使用指引与场景建议。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系 -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta-box">
+        <div>
+          <h2>准备好让写作更从容了吗</h2>
+          <p>把西瓜AI 加入你的日常工作流。无论是个人创作者还是内容团队，都可以从一个小场景开始试用，再逐步扩展。</p>
+          <ul class="contact-list">
+            <li><b>官方站点：</b>西瓜ai官网（本页）</li>
+            <li><b>支持时间：</b>每日 08:00 – 24:00</li>
+            <li><b>适用人群：</b>内容运营、市场、教育工作者、独立写作者</li>
+          </ul>
+        </div>
+        <div style="display:grid;gap:.8rem;">
+          <a class="btn btn-primary" href="#scenes" style="background:#fff;color:var(--brand-dark);">立即浏览创作场景</a>
+          <button class="btn copy-btn" type="button" id="copyLink">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>西瓜AI</h3>
+        <p style="color:#93b8ac;font-size:.88rem;">西瓜ai官网是西瓜AI智能创作平台的官方入口，专注于中文写作效率提升。我们相信清晰的表达值得被更多人掌握。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#capability">核心能力</a></li>
+          <li><a href="#scenes">创作场景</a></li>
+          <li><a href="#process">使用流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>热门场景</h3>
+        <ul>
+          <li><a href="#scenes">公众号选题</a></li>
+          <li><a href="#scenes">会议纪要</a></li>
+          <li><a href="#scenes">产品详情页</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>支持</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#voices">用户口碑</a></li>
+          <li><a href="#contact">联系入口</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 西瓜AI · 西瓜ai官网 保留所有权利</span>
+      <span>中文智能创作平台 · 让表达更清晰</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 场景筛选 + 搜索 */
+  var grid = document.getElementById('sceneGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.scene-card'));
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+  var search = document.getElementById('sceneSearch');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var q = (search.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = currentCat === 'all' || card.dataset.cat === currentCat;
+      var text = (card.textContent + ' ' + card.dataset.keys).toLowerCase();
+      var qOk = !q || text.indexOf(q) > -1;
+      var show = catOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      buttons.forEach(function(b){
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed','false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed','true');
+      currentCat = btn.dataset.cat;
+      applyFilter();
+    });
+  });
+  search.addEventListener('input', applyFilter);
+
+  /* 点赞 */
+  grid.addEventListener('click', function(e){
+    var btn = e.target.closest('.like-btn');
+    if(!btn) return;
+    var numEl = btn.querySelector('b');
+    var n = parseInt(numEl.textContent, 10);
+    if(btn.classList.contains('liked')){
+      btn.classList.remove('liked');
+      numEl.textContent = n - 1;
+    }else{
+      btn.classList.add('liked');
+      numEl.textContent = n + 1;
+    }
+  });
+
+  /* FAQ 折叠 */
+  document.getElementById('faqList').addEventListener('click', function(e){
+    var q = e.target.closest('.faq-q');
+    if(!q) return;
+    var item = q.parentElement;
+    var isOpen = item.classList.toggle('open');
+    q.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，可分享给同事');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      showToast('当前浏览器不支持一键复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){
+      toTop.classList.add('show');
+    }else{
+      toTop.classList.remove('show');
+    }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
