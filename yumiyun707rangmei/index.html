@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>玉米yun707_云端玉米数据平台_玉米行情与种植管理</title>
+<meta name="description" content="玉米yun707是面向种植户与粮食企业的云端玉米数据平台，提供玉米行情、种植管理、仓储质检与产销对接服务。">
+<meta name="keywords" content="玉米yun707,玉米云平台,玉米行情,玉米种植管理,玉米仓储,粮食产销对接">
+<meta name="author" content="玉米yun707">
+<meta property="og:title" content="玉米yun707_云端玉米数据平台">
+<meta property="og:description" content="玉米yun707汇聚玉米行情、种植管理与仓储数据，助力种植户与粮企高效协同。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.yumiyun707.example/">
+<style>
+:root{
+  --brand:#1f6f4a;
+  --brand-dark:#14503a;
+  --brand-light:#e8f4ee;
+  --accent:#e08a2e;
+  --accent-light:#fdf1e2;
+  --ink:#1c2421;
+  --ink-soft:#4a5751;
+  --line:#d9e3dd;
+  --bg:#f4f8f6;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(20,60,45,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;}
+.wrap{width:min(92vw,var(--maxw));margin:0 auto;}
+.skip-link{position:absolute;left:-9999px;}
+.skip-link:focus{left:1rem;top:1rem;background:var(--brand);color:#fff;padding:.6rem 1rem;border-radius:8px;z-index:99;}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,248,246,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0;}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.2rem;color:var(--brand-dark);letter-spacing:.5px;}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:800;}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:var(--card);border-radius:10px;
+  width:44px;height:44px;font-size:1.3rem;cursor:pointer;color:var(--brand-dark);
+}
+.main-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:.35rem;align-items:center;}
+.main-nav a{
+  display:block;padding:.5rem .8rem;border-radius:10px;font-size:.95rem;color:var(--ink-soft);
+  transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--brand-light);color:var(--brand-dark);}
+.main-nav a.cta{background:var(--brand);color:#fff;}
+.main-nav a.cta:hover{background:var(--brand-dark);color:#fff;}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#e9f5ee 0%,#f7fbf9 55%,#fdf3e6 100%);
+  padding:4.5rem 0 4rem;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;background:var(--card);border:1px solid var(--line);
+  padding:.35rem .85rem;border-radius:999px;font-size:.82rem;color:var(--brand-dark);font-weight:600;
+  box-shadow:var(--shadow);margin-bottom:1rem;
+}
+.hero-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.1rem);letter-spacing:-.5px;}
+.hero h1 em{font-style:normal;color:var(--brand);}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.12rem);color:var(--ink-soft);max-width:46ch;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.8rem 1.5rem;border-radius:12px;font-weight:700;font-size:.98rem;cursor:pointer;
+  border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn:active{transform:translateY(1px);}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(31,111,74,.25);}
+.btn-primary:hover{background:var(--brand-dark);}
+.btn-ghost{background:var(--card);border-color:var(--line);color:var(--brand-dark);}
+.btn-ghost:hover{border-color:var(--brand);background:var(--brand-light);}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2.2rem;}
+.hero-stats div strong{display:block;font-size:1.5rem;color:var(--brand-dark);}
+.hero-stats div span{font-size:.82rem;color:var(--ink-soft);}
+.hero-visual{position:relative;}
+.hero-visual img{border-radius:22px;box-shadow:0 24px 60px rgba(20,60,45,.16);}
+.hero-float{
+  position:absolute;right:-.5rem;bottom:1.4rem;background:var(--card);border-radius:14px;
+  padding:.85rem 1.1rem;box-shadow:var(--shadow);border:1px solid var(--line);font-size:.85rem;
+}
+.hero-float strong{display:block;color:var(--brand);font-size:1.05rem;}
+
+/* Sections */
+section{padding:4.5rem 0;}
+.section-head{max-width:70ch;margin-bottom:2.4rem;}
+.section-head .kicker{
+  color:var(--accent);font-weight:800;font-size:.82rem;letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:.5rem;
+}
+.section-head h2{font-size:clamp(1.5rem,3vw,2.1rem);}
+.section-head p{color:var(--ink-soft);}
+.alt{background:#fff;}
+
+/* Cards grid */
+.grid{display:grid;gap:1.4rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.6rem;transition:transform .22s ease,box-shadow .22s ease,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bcd8c9;}
+.card .icon{
+  width:48px;height:48px;border-radius:12px;background:var(--brand-light);color:var(--brand-dark);
+  display:grid;place-items:center;font-size:1.3rem;font-weight:800;margin-bottom:1rem;
+}
+.card h3{font-size:1.15rem;}
+.card p{color:var(--ink-soft);font-size:.95rem;margin:0;}
+.card ul{margin:.7rem 0 0;padding-left:1.1rem;color:var(--ink-soft);font-size:.92rem;}
+
+/* Feature panel */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center;}
+.split img{border-radius:20px;box-shadow:var(--shadow);}
+.split h2{font-size:clamp(1.5rem,3vw,2rem);}
+.split p{color:var(--ink-soft);}
+.check-list{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.7rem;}
+.check-list li{display:flex;gap:.7rem;align-items:flex-start;font-size:.95rem;color:var(--ink-soft);}
+.check-list li::before{
+  content:"✓";flex:0 0 22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-size:.75rem;margin-top:.25rem;
+}
+
+/* Filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.8rem;}
+.filter-bar input[type="search"]{
+  flex:1 1 220px;min-height:44px;padding:.55rem 1rem;border-radius:12px;border:1px solid var(--line);
+  font-size:.95rem;background:var(--card);color:var(--ink);
+}
+.filter-bar input[type="search"]:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand);}
+.chip{
+  border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.45rem 1rem;
+  font-size:.88rem;cursor:pointer;color:var(--ink-soft);transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand);}
+.case-card{display:flex;flex-direction:column;gap:.6rem;}
+.case-card .tagline{font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:1px;}
+.case-actions{display:flex;gap:.6rem;align-items:center;margin-top:.6rem;flex-wrap:wrap;}
+.mini-btn{
+  border:1px solid var(--line);background:var(--card);border-radius:10px;padding:.4rem .75rem;
+  font-size:.85rem;cursor:pointer;color:var(--ink-soft);transition:all .18s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.mini-btn.active{background:var(--accent-light);border-color:var(--accent);color:#a55e10;}
+.empty-note{display:none;color:var(--ink-soft);font-size:.95rem;padding:1rem 0;}
+
+/* FAQ */
+.faq{display:grid;gap:.9rem;}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+.faq-item h3{margin:0;font-size:1rem;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1.05rem 1.3rem;font-size:1rem;
+  font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  font-family:inherit;
+}
+.faq-q:hover{background:var(--brand-light);}
+.faq-q .plus{color:var(--brand);font-size:1.25rem;transition:transform .2s;}
+.faq-item.open .plus{transform:rotate(45deg);}
+.faq-a{padding:0 1.3rem 1.15rem;color:var(--ink-soft);font-size:.94rem;display:none;}
+.faq-item.open .faq-a{display:block;}
+
+/* CTA */
+.cta-band{
+  background:linear-gradient(135deg,var(--brand-dark),#1d7a52 60%,#2c8a5f);
+  color:#fff;border-radius:24px;padding:3rem 2rem;text-align:center;
+}
+.cta-band h2{font-size:clamp(1.5rem,3vw,2.1rem);}
+.cta-band p{color:#d7ece1;max-width:60ch;margin:0 auto 1.6rem;}
+.cta-band .btn-ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff;}
+.cta-band .btn-ghost:hover{background:rgba(255,255,255,.22);border-color:#fff;}
+.cta-band .btn-primary{background:var(--accent);box-shadow:0 8px 20px rgba(224,138,46,.35);}
+.cta-band .btn-primary:hover{background:#c9751f;}
+
+/* Footer */
+.site-footer{background:#12211a;color:#c9d8d0;padding:3.2rem 0 1.6rem;margin-top:1rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.9rem;}
+.site-footer p,.site-footer li{font-size:.9rem;color:#9fb5ab;}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem;}
+.site-footer a:hover{color:#fff;text-decoration:underline;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2.2rem;padding-top:1.2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem;font-size:.85rem;color:#8ba398;}
+
+/* Toast & back to top */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:10px;font-size:.9rem;
+  transition:opacity .25s,transform .25s;z-index:80;
+}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+#backTop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);color:var(--brand-dark);font-size:1.1rem;
+  cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s;
+  z-index:60;
+}
+#backTop.show{opacity:1;pointer-events:auto;}
+
+/* Responsive */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .hero-grid{grid-template-columns:1fr;gap:2.2rem;}
+  .hero-visual{order:-1;}
+}
+@media (max-width:768px){
+  section{padding:3.2rem 0;}
+  .nav-toggle{display:block;}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;background:var(--card);border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;
+  }
+  .main-nav.open{display:block;}
+  .main-nav ul{flex-direction:column;align-items:stretch;padding:.6rem 1rem 1rem;}
+  .main-nav a{padding:.75rem .8rem;}
+  .grid-3,.grid-2{grid-template-columns:1fr;}
+  .split{grid-template-columns:1fr;}
+  .hero{padding:2.4rem 0 3rem;}
+  .hero-float{position:static;margin-top:1rem;display:inline-block;}
+  .hero-stats{gap:1.2rem;}
+  .cta-band{padding:2.2rem 1.3rem;}
+  .filter-bar input[type="search"]{flex:1 1 100%;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="玉米yun707 首页">
+      <span class="logo-mark" aria-hidden="true">玉</span>
+      <span>玉米yun707</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-controls="mainNav" aria-expanded="false" aria-label="展开导航菜单">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#platform">平台能力</a></li>
+        <li><a href="#scenarios">应用场景</a></li>
+        <li><a href="#cases">田间实践</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a class="cta" href="#contact">预约演示</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-badge">玉米云端数据服务 · 2026 全新升级</span>
+        <h1>玉米yun707，让每一块<em>玉米田</em>都有数据可依</h1>
+        <p class="lead">玉米yun707 将玉米行情、种植过程、仓储质检与产销对接整合在同一朵云端，帮助种植户、合作社与粮食企业把经验变成可复用的数字化决策。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">预约平台演示</a>
+          <a class="btn btn-ghost" href="#platform">了解平台能力</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12.6万</strong><span>接入地块数量</span></div>
+          <div><strong>28省</strong><span>覆盖玉米产区</span></div>
+          <div><strong>分钟级</strong><span>行情数据更新</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1601478872352-7d5c78a1d2d5?auto=format&fit=crop&w=900&q=70" alt="玉米田在阳光下整齐生长，玉米yun707 平台用于记录地块数据" loading="eager" width="900" height="600">
+        <div class="hero-float">
+          <span>今日主产区均价</span>
+          <strong>2,318 元/吨</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="platform" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Platform Capabilities</span>
+        <h2>玉米yun707 的四项核心能力</h2>
+        <p>从播种前的品种选择，到收获后的仓储流通，玉米yun707 用一套统一的数据语言，把玉米产业里分散的环节串联起来。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">01</div>
+          <h3>玉米行情云图</h3>
+          <p>汇总主产区与销区的玉米收购价、深加工报价与港口价格，按天生成走势曲线，支持自定义区域与时间区间对比。</p>
+          <ul>
+            <li>区域价格热力分布</li>
+            <li>价格波动预警推送</li>
+            <li>历史同期对照</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">02</div>
+          <h3>种植过程管理</h3>
+          <p>以地块为单位记录玉米播种、施肥、灌溉与植保作业，结合气象数据形成完整的生育期档案，方便复盘与追溯。</p>
+          <ul>
+            <li>地块档案一键建档</li>
+            <li>农事作业提醒</li>
+            <li>生育期节点标记</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">03</div>
+          <h3>仓储与质检记录</h3>
+          <p>玉米入库即生成批次编码，水分、容重、霉变粒等指标随批次留存，出库时一键调取，减少人工台账的重复录入。</p>
+          <ul>
+            <li>批次二维码溯源</li>
+            <li>质检指标归档</li>
+            <li>库存余量实时同步</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">04</div>
+          <h3>产销对接协同</h3>
+          <p>种植端与采购端在同一平台发布需求与供给信息，玉米yun707 依据品种、水分与交货期进行匹配，缩短议价流程。</p>
+          <ul>
+            <li>供需信息精准匹配</li>
+            <li>交货进度在线跟踪</li>
+            <li>结算凭证云端留存</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">05</div>
+          <h3>气象与墒情提醒</h3>
+          <p>接入区域气象与土壤墒情数据，在玉米关键生育期给出灌溉与防涝提示，帮助种植户提前安排田间作业。</p>
+          <ul>
+            <li>逐日气象播报</li>
+            <li>墒情变化曲线</li>
+            <li>灾害性天气预警</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">06</div>
+          <h3>移动端随时记录</h3>
+          <p>田间信号较弱时也能离线登记，回到有网络的环境自动同步，玉米yun707 的数据最终在云端汇集成可导出的报表。</p>
+          <ul>
+            <li>离线录入自动同步</li>
+            <li>语音转文字备注</li>
+            <li>报表一键导出</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="scenarios">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">Scenarios</span>
+        <h2>从春播到秋收，玉米yun707 贴合真实农时</h2>
+        <p>玉米的生长周期长、管理节点多，玉米yun707 按照播种、苗期、拔节、抽雄、灌浆、成熟六个阶段组织功能，让平台的出现顺序与农时保持一致，而不是让用户去适应软件的菜单结构。</p>
+        <ul class="check-list">
+          <li>播种前后：结合积温与品种熟期，推荐适宜的播种窗口。</li>
+          <li>苗期管理：记录出苗率与补种情况，形成完整苗情档案。</li>
+          <li>拔节至抽雄：水肥作业登记与墒情曲线联动查看。</li>
+          <li>灌浆期：气象提醒与病虫害记录同步归档。</li>
+          <li>成熟收获：产量登记、粮质初检与入库批次自动关联。</li>
+        </ul>
+      </div>
+      <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=70" alt="农技人员在玉米田间记录生育期数据，配合玉米yun707 移动端使用" loading="lazy" width="800" height="560">
+    </div>
+  </section>
+
+  <section id="cases" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Field Practice</span>
+        <h2>田间实践与合作伙伴反馈</h2>
+        <p>不同产区的玉米经营主体对数据的需求各有侧重。以下内容按类型整理，可通过关键词与标签筛选查看。</p>
+      </div>
+
+      <div class="filter-bar" role="search" aria-label="实践案例筛选">
+        <input type="search" id="caseSearch" placeholder="输入产区、主体或关键词，如 东北、合作社、仓储" aria-label="搜索实践案例">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="种植" aria-pressed="false">种植管理</button>
+        <button class="chip" data-filter="仓储" aria-pressed="false">仓储质检</button>
+        <button class="chip" data-filter="行情" aria-pressed="false">行情决策</button>
+        <button class="chip" data-filter="对接" aria-pressed="false">产销对接</button>
+      </div>
+
+      <div class="grid grid-3" id="caseGrid">
+        <article class="card case-card" data-cat="种植" data-text="东北 合作社 播种 出苗率 玉米yun707">
+          <span class="tagline">种植管理</span>
+          <h3>东北合作社：全生育期档案化管理</h3>
+          <p>合作社在玉米yun707 中为两千余个地块建立档案，把播种日期、品种与出苗率统一登记，秋后复盘时可直接调用完整记录。</p>
+          <div class="case-actions">
+            <button class="mini-btn like-btn" type="button" aria-pressed="false">👍 点赞 <span class="like-count">128</span></button>
+            <button class="mini-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card case-card" data-cat="仓储" data-text="华北 粮库 水分 容重 质检 批次 玉米yun707">
+          <span class="tagline">仓储质检</span>
+          <h3>华北粮库：批次化质检留痕</h3>
+          <p>玉米入库时同步录入水分与容重指标，批次二维码贴在麻袋外侧，出库盘点无需翻查纸质台账，效率明显提升。</p>
+          <div class="case-actions">
+            <button class="mini-btn like-btn" type="button" aria-pressed="false">👍 点赞 <span class="like-count">96</span></button>
+            <button class="mini-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card case-card" data-cat="行情" data-text="黄淮海 订单 收购价 走势 玉米yun707">
+          <span class="tagline">行情决策</span>
+          <h3>黄淮海种植户：看行情定售粮节奏</h3>
+          <p>通过玉米yun707 查看区域收购价走势，种植户把分批售粮的时间点记录下来，卖粮节奏不再只凭临时判断。</p>
+          <div class="case-actions">
+            <button class="mini-btn like-btn" type="button" aria-pressed="false">👍 点赞 <span class="like-count">143</span></button>
+            <button class="mini-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card case-card" data-cat="对接" data-text="深加工 采购 供需 交货 玉米yun707">
+          <span class="tagline">产销对接</span>
+          <h3>深加工企业：供需匹配缩短议价</h3>
+          <p>企业采购端在平台发布需求，玉米yun707 按品种与交货期匹配供给方，双方在线上确认数量后进入交付跟踪。</p>
+          <div class="case-actions">
+            <button class="mini-btn like-btn" type="button" aria-pressed="false">👍 点赞 <span class="like-count">87</span></button>
+            <button class="mini-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card case-card" data-cat="种植" data-text="西南 山地 墒情 灌溉 玉米yun707">
+          <span class="tagline">种植管理</span>
+          <h3>西南山地：墒情曲线指导灌溉</h3>
+          <p>山地玉米地块分散，墒情曲线与气象提醒结合使用后，灌溉安排更有依据，用水记录也随地块档案一并留存。</p>
+          <div class="case-actions">
+            <button class="mini-btn like-btn" type="button" aria-pressed="false">👍 点赞 <span class="like-count">74</span></button>
+            <button class="mini-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card case-card" data-cat="仓储" data-text="港口 周转 库存 出库 玉米yun707">
+          <span class="tagline">仓储质检</span>
+          <h3>港口周转：库存余量实时可见</h3>
+          <p>玉米yun707 同步各地仓库存量，调度人员可随时查看可出库数量，减少因信息滞后带来的重复沟通。</p>
+          <div class="case-actions">
+            <button class="mini-btn like-btn" type="button" aria-pressed="false">👍 点赞 <span class="like-count">65</span></button>
+            <button class="mini-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote">没有匹配的实践案例，请更换关键词或切换标签。</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2>关于玉米yun707 的常见问题</h2>
+        <p>以下问题来自种植户与粮食企业的实际咨询，点击标题即可展开查看。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <h3><button class="faq-q" type="button" aria-expanded="false">玉米yun707 适合多大规模的经营主体？<span class="plus" aria-hidden="true">+</span></button></h3>
+          <div class="faq-a">既有面向家庭农场的轻量方案，也有支持多基地、多仓库协同的企业版本。小规模用户可从地块建档与行情查看开始，后续按需开通仓储与对接模块。</div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-q" type="button" aria-expanded="false">平台上的玉米行情数据多久更新一次？<span class="plus" aria-hidden="true">+</span></button></h3>
+          <div class="faq-a">主产区报价在交易时段按分钟级刷新，销区与港口数据按日汇总更新。区域对比视图支持选择时间区间，便于观察阶段性走势。</div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-q" type="button" aria-expanded="false">田间没有网络时还能记录农事吗？<span class="plus" aria-hidden="true">+</span></button></h3>
+          <div class="faq-a">可以。玉米yun707 移动端支持离线登记，数据暂存在本地，设备重新联网后自动同步至云端，不会覆盖已有档案。</div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-q" type="button" aria-expanded="false">仓储质检数据如何与入库批次对应？<span class="plus" aria-hidden="true">+</span></button></h3>
+          <div class="faq-a">入库时生成唯一批次编码，水分、容重等指标与该编码绑定保存；后续出库或调拨时，通过编码即可追溯对应的质检记录与入库时间。</div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-q" type="button" aria-expanded="false">玉米yun707 的数据可以导出吗？<span class="plus" aria-hidden="true">+</span></button></h3>
+          <div class="faq-a">支持按地块、批次与时间范围导出报表，格式包含表格文件，方便用于内部结算与年度复盘。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="alt">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>把玉米yun707 带进你的玉米田间</h2>
+        <p>留下联系方式，我们会在一个工作日内与你沟通。无论是初次尝试数字化管理，还是希望替换现有的台账方式，玉米yun707 都可以从你当前最需要的一环开始。</p>
+        <div class="hero-actions" style="justify-content:center;">
+          <button class="btn btn-primary" id="demoBtn" type="button">预约平台演示</button>
+          <button class="btn btn-ghost" id="copyBtn" type="button">复制官网链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>玉米yun707</h3>
+        <p>玉米yun707 是一套面向玉米产业的云端数据平台，覆盖行情、种植、仓储与产销对接等环节，帮助种植户与粮食企业把日常记录转化为可用的决策依据。</p>
+      </div>
+      <div>
+        <h3>平台功能</h3>
+        <ul>
+          <li><a href="#platform">玉米行情云图</a></li>
+          <li><a href="#platform">种植过程管理</a></li>
+          <li><a href="#platform">仓储与质检</a></li>
+          <li><a href="#platform">产销对接协同</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>了解更多</h3>
+        <ul>
+          <li><a href="#scenarios">农时应用场景</a></li>
+          <li><a href="#cases">田间实践案例</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">预约演示</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务说明</h3>
+        <ul>
+          <li><a href="#faq">数据更新频率</a></li>
+          <li><a href="#faq">离线记录能力</a></li>
+          <li><a href="#faq">报表导出方式</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 玉米yun707 · 玉米云端数据平台</span>
+      <span>关键词：玉米yun707 / 玉米云平台 / 玉米行情与种植管理</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="backTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "玉米yun707",
+  "alternateName": "玉米云平台",
+  "url": "https://www.yumiyun707.example/",
+  "description": "玉米yun707是面向种植户与粮食企业的云端玉米数据平台，提供玉米行情、种植管理、仓储质检与产销对接服务。",
+  "foundingDate": "2021",
+  "areaServed": "中国",
+  "knowsAbout": ["玉米行情", "玉米种植管理", "玉米仓储质检", "粮食产销对接"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "玉米yun707",
+  "url": "https://www.yumiyun707.example/",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.yumiyun707.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 案例搜索 + 标签筛选 */
+  var searchInput = document.getElementById('caseSearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#caseGrid .case-card'));
+  var emptyNote = document.getElementById('emptyNote');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = activeFilter === 'all' || card.dataset.cat === activeFilter;
+      var text = ((card.dataset.text || '') + ' ' + card.textContent).toLowerCase();
+      var kwOk = kw === '' || text.indexOf(kw) !== -1;
+      var show = catOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyNote.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      activeFilter = chip.dataset.filter;
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.like-count');
+      var n = parseInt(countEl.textContent, 10);
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      countEl.textContent = pressed ? n - 1 : n + 1;
+      btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      btn.classList.toggle('active', !pressed);
+      showToast(pressed ? '已取消点赞' : '感谢你的点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var faved = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', faved ? 'false' : 'true');
+      btn.textContent = faved ? '☆ 收藏' : '★ 已收藏';
+      btn.classList.toggle('active', !faved);
+      showToast(faved ? '已取消收藏' : '已加入收藏');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.faq-item');
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 预约演示 */
+  var demoBtn = document.getElementById('demoBtn');
+  if(demoBtn){
+    demoBtn.addEventListener('click', function(){
+      showToast('已收到预约意向，我们将在一个工作日内与你联系');
+    });
+  }
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyBtn');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var url = window.location.href;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){ showToast('官网链接已复制'); }, function(){ showToast('复制失败，请手动复制地址栏链接'); });
+      }else{
+        showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+      }
+    });
+  }
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    backTop.classList.toggle('show', window.scrollY > 500);
+  });
+  backTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
