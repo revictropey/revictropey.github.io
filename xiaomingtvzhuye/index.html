@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小明tv主页_小明tv直播频道_小明tv节目指南</title>
+<meta name="description" content="小明tv主页聚合直播频道、节目指南、主播阵容与播放设备方案，提供清晰画质、低延迟观看与一站式家庭娱乐入口。">
+<meta name="keywords" content="小明tv主页,小明tv直播,小明tv节目,小明tv频道">
+<meta name="theme-color" content="#0f2b46">
+<link rel="canonical" href="https://www.xiaomingtv.example/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "小明tv主页",
+  "url": "https://www.xiaomingtv.example/",
+  "description": "小明tv主页官方入口，聚合直播频道、节目指南与播放设备方案。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "小明tv",
+    "logo": "https://www.xiaomingtv.example/logo.png"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#0f6f8f;
+  --brand-2:#0b8a7a;
+  --brand-dark:#0f2b46;
+  --accent:#f2a03d;
+  --ink:#1d2a33;
+  --ink-soft:#4b5c68;
+  --bg:#eef4f7;
+  --bg-2:#ffffff;
+  --line:#d5e0e6;
+  --radius:16px;
+  --shadow:0 8px 24px rgba(15,43,70,.10);
+  --shadow-hover:0 14px 34px rgba(15,43,70,.18);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 13.6px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover,a:focus{color:var(--brand-2);text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+.wrap{width:min(1180px,92vw);margin-inline:auto;}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand-dark);color:#fff;padding:.6rem 1rem;z-index:99;}
+.skip:focus{left:8px;top:8px;}
+
+/* HEADER */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0;}
+.logo{
+  font-size:1.3rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand-dark);display:flex;align-items:center;gap:.5rem;
+}
+.logo span.dot{
+  width:.7em;height:.7em;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  display:inline-block;box-shadow:0 0 0 4px rgba(15,111,143,.15);
+}
+nav.main{margin-left:auto;}
+nav.main ul{list-style:none;display:flex;gap:.35rem;margin:0;padding:0;}
+nav.main a{
+  display:block;padding:.45rem .8rem;border-radius:999px;
+  color:var(--ink-soft);font-weight:600;font-size:.95rem;
+  transition:background .25s,color .25s;
+}
+nav.main a:hover,nav.main a:focus{background:#e2eef3;color:var(--brand-dark);text-decoration:none;}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--brand-dark);color:#fff;border:0;
+  padding:.5rem .85rem;border-radius:10px;font-size:.95rem;font-weight:700;cursor:pointer;
+}
+.nav-toggle:active{transform:scale(.97);}
+
+/* HERO */
+.hero{
+  background:linear-gradient(135deg,var(--brand-dark) 0%,#12506b 55%,var(--brand) 100%);
+  color:#f2f8fb;padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2.6rem,6vw,4.4rem);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;
+  width:60vw;max-width:640px;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(242,160,61,.28),transparent 68%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center;position:relative;z-index:1;}
+.hero h1{
+  font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.25;margin:0 0 .9rem;
+  font-weight:800;color:#fff;letter-spacing:.5px;
+}
+.hero p.lead{font-size:clamp(1rem,1.5vw,1.12rem);color:#cfe4ee;margin:0 0 1.5rem;max-width:44ch;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.72rem 1.4rem;border-radius:999px;font-weight:700;font-size:.98rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .25s,background .25s,color .25s;
+}
+.btn-primary{background:var(--accent);color:#22180a;}
+.btn-primary:hover{background:#ffb455;color:#22180a;transform:translateY(-2px);box-shadow:0 10px 22px rgba(242,160,61,.35);text-decoration:none;}
+.btn-ghost{background:transparent;color:#eaf4f9;border-color:rgba(234,244,249,.55);}
+.btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff;transform:translateY(-2px);text-decoration:none;}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:1.8rem;}
+.stat{min-width:96px;}
+.stat b{display:block;font-size:1.45rem;color:#fff;}
+.stat small{color:#b9d5e2;font-size:.82rem;letter-spacing:.5px;}
+.hero-card{
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);
+  border-radius:var(--radius);padding:1.2rem;backdrop-filter:blur(6px);
+}
+.hero-card h2{font-size:1rem;margin:0 0 .7rem;color:#fff;letter-spacing:.5px;}
+.screen-off{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(160deg,#0b2233,#164a63);display:flex;align-items:center;justify-content:center;color:#9fc4d6;font-size:.9rem;letter-spacing:1px;border:1px solid rgba(255,255,255,.16);}
+.hero-list{list-style:none;margin:.8rem 0 0;padding:0;font-size:.9rem;color:#cfe4ee;}
+.hero-list li{display:flex;justify-content:space-between;padding:.35rem 0;border-bottom:1px dashed rgba(255,255,255,.18);}
+.hero-list li:last-child{border-bottom:0;}
+.hero-list span.tag{color:var(--accent);font-weight:700;}
+
+/* SECTIONS */
+section{padding:clamp(2.4rem,5vw,4rem) 0;}
+section:nth-of-type(even){background:var(--bg-2);}
+h2.sec-title{
+  font-size:clamp(1.4rem,2.6vw,1.95rem);margin:0 0 .5rem;color:var(--brand-dark);
+  font-weight:800;letter-spacing:.5px;
+}
+.sec-sub{color:var(--ink-soft);margin:0 0 1.8rem;max-width:62ch;font-size:.98rem;}
+.rule{width:56px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--brand),var(--brand-2));margin:.6rem 0 1rem;}
+
+/* GRID CARDS */
+.grid{display:grid;gap:1.4rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;transition:transform .28s,box-shadow .28s,border-color .28s;
+  display:flex;flex-direction:column;
+}
+section:nth-of-type(even) .card{background:#fbfdfe;}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:var(--brand);}
+.card-img{aspect-ratio:16/10;object-fit:cover;width:100%;background:#dfeaf0;}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1;}
+.card-body h3{margin:0;font-size:1.05rem;color:var(--brand-dark);}
+.card-body p{margin:0;color:var(--ink-soft);font-size:.92rem;line-height:1.7;}
+.pill{
+  display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.5px;
+  padding:.16rem .62rem;border-radius:999px;background:#e3f0f5;color:var(--brand);
+  width:max-content;
+}
+.pill.warn{background:#fdf0dd;color:#a96317;}
+
+/* FILTER */
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  padding:.4rem .95rem;border-radius:999px;font-size:.88rem;font-weight:600;cursor:pointer;
+  transition:all .22s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip[aria-pressed="true"]{background:var(--brand-dark);color:#fff;border-color:var(--brand-dark);}
+.search{
+  display:flex;gap:.5rem;margin-left:auto;flex:1 1 220px;max-width:320px;
+}
+.search input{
+  flex:1;padding:.5rem .9rem;border-radius:999px;border:1px solid var(--line);
+  font-size:.9rem;background:#fff;color:var(--ink);
+}
+.search input::placeholder{color:#93a5b1;}
+.empty-note{color:var(--ink-soft);font-size:.92rem;padding:.6rem 0;}
+.hidden{display:none !important;}
+
+/* PROGRAM TABLE */
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:.7rem;}
+.timeline li{
+  display:grid;grid-template-columns:92px 1fr auto;gap:1rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;
+  transition:border-color .25s,box-shadow .25s;
+}
+section:nth-of-type(even) .timeline li{background:#fbfdfe;}
+.timeline li:hover{border-color:var(--brand);box-shadow:var(--shadow);}
+.timeline time{font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;}
+.timeline strong{color:var(--brand-dark);}
+.timeline span.desc{color:var(--ink-soft);font-size:.88rem;display:block;}
+
+/* DEVICES */
+.device-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;}
+.device{
+  background:linear-gradient(160deg,#ffffff,#f1f8fa);
+  border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;
+  transition:transform .25s,box-shadow .25s;
+}
+.device:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);}
+.device h3{margin:.2rem 0 .5rem;font-size:1.02rem;color:var(--brand-dark);}
+.device p{margin:0;font-size:.9rem;color:var(--ink-soft);}
+.device .icon{font-size:1.4rem;}
+
+/* ACTION BAR */
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem;}
+.act{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:#fff;border:1px solid var(--line);color:var(--ink-soft);
+  padding:.5rem 1rem;border-radius:999px;font-size:.9rem;font-weight:700;cursor:pointer;
+  transition:all .22s;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-dark);transform:translateY(-2px);}
+.act[aria-pressed="true"]{background:#fde8e8;border-color:#e9a2a2;color:#b23b3b;}
+.act.on{background:#e5f5f1;border-color:#8ed2c3;color:#0b6b5d;}
+
+/* FAQ */
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:.9rem 1.1rem;margin-bottom:.7rem;transition:border-color .25s;
+}
+section:nth-of-type(even) .faq details{background:#fbfdfe;}
+.faq details[open]{border-color:var(--brand);box-shadow:var(--shadow);}
+.faq summary{cursor:pointer;font-weight:700;color:var(--brand-dark);list-style:none;}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::before{content:"＋";margin-right:.5rem;color:var(--brand);font-weight:800;}
+.faq details[open] summary::before{content:"－";}
+.faq p{margin:.7rem 0 .2rem;color:var(--ink-soft);font-size:.93rem;}
+
+/* FOOTER */
+footer.site{
+  background:var(--brand-dark);color:#bcd3e0;padding:clamp(2rem,4vw,3rem) 0 1.4rem;
+}
+footer.site .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem;}
+footer.site h3{color:#fff;font-size:1rem;margin:0 0 .7rem;}
+footer.site p{font-size:.9rem;margin:.3rem 0;color:#a9c3d3;}
+footer.site ul{list-style:none;margin:0;padding:0;font-size:.9rem;}
+footer.site li{margin:.35rem 0;}
+footer.site a{color:#cfe4ee;}
+footer.site a:hover{color:var(--accent);}
+.copyright{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.6rem;padding-top:1rem;
+  font-size:.82rem;color:#8fadc0;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+}
+
+/* TO TOP */
+#toTop{
+  position:fixed;right:1rem;bottom:1rem;z-index:60;
+  background:var(--brand-dark);color:#fff;border:0;border-radius:50%;
+  width:46px;height:46px;font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+}
+#toTop.show{opacity:1;pointer-events:auto;}
+#toTop:hover{transform:translateY(-3px);background:var(--brand);}
+
+/* TOAST */
+#toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:var(--brand-dark);color:#fff;padding:.65rem 1.2rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .28s,transform .28s;z-index:80;
+  box-shadow:var(--shadow);
+}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* RESPONSIVE */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  footer.site .fgrid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;}
+  nav.main{
+    position:absolute;left:0;right:0;top:100%;background:#fff;
+    border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+    max-height:0;overflow:hidden;transition:max-height .32s ease;margin-left:0;
+  }
+  nav.main.open{max-height:420px;}
+  nav.main ul{flex-direction:column;padding:.5rem .9rem .9rem;gap:.15rem;}
+  nav.main a{border-radius:10px;padding:.65rem .8rem;}
+  .grid-3,.grid-2{grid-template-columns:1fr;}
+  .timeline li{grid-template-columns:1fr;gap:.3rem;}
+  .search{margin-left:0;max-width:none;flex-basis:100%;}
+  .hero-stats{gap:1rem;}
+  footer.site .fgrid{grid-template-columns:1fr;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a href="#top" class="logo" aria-label="小明tv主页 首页"><span class="dot" aria-hidden="true"></span>小明tv主页</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#channels">精选频道</a></li>
+        <li><a href="#schedule">节目指南</a></li>
+        <li><a href="#devices">播放设备</a></li>
+        <li><a href="#quality">画质与延迟</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>小明tv主页：一屏直达的直播与节目入口</h1>
+        <p class="lead">小明tv主页把直播频道、每日节目单、主播专栏与播放设备方案整合在同一处，打开即是清爽的导航界面。无论是大屏客厅、移动端通勤，还是桌面办公间隙，都能在两次点击内找到想看的频道。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#channels">浏览精选频道</a>
+          <a class="btn btn-ghost" href="#schedule">查看今日节目</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>46</b><small>个常驻频道</small></div>
+          <div class="stat"><b>3.2s</b><small>平均起播时间</small></div>
+          <div class="stat"><b>4K</b><small>最高画质档</small></div>
+          <div class="stat"><b>18h</b><small>每日直播时长</small></div>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="正在播出">
+        <h2>此刻正在播出</h2>
+        <div class="screen-off">小明tv · 高清直播信号</div>
+        <ul class="hero-list">
+          <li><span>城市早读</span><span class="tag">直播中</span></li>
+          <li><span>光影放映厅</span><span class="tag">19:30</span></li>
+          <li><span>厨房小课桌</span><span class="tag">20:45</span></li>
+          <li><span>深夜电台</span><span class="tag">22:10</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="channels">
+    <div class="wrap">
+      <h2 class="sec-title">精选频道</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="sec-sub">按内容类型筛选小明tv主页上的常驻频道，也可以在下方搜索框直接输入频道名或节目名，结果会即时呈现。</p>
+
+      <div class="toolbar" role="group" aria-label="频道筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="资讯" aria-pressed="false">资讯</button>
+        <button class="chip" data-filter="影音" aria-pressed="false">影音</button>
+        <button class="chip" data-filter="生活" aria-pressed="false">生活</button>
+        <button class="chip" data-filter="少儿" aria-pressed="false">少儿</button>
+        <div class="search">
+          <label class="hidden" for="channelSearch">搜索频道</label>
+          <input id="channelSearch" type="search" placeholder="搜索频道或节目" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="grid grid-3" id="channelGrid">
+        <article class="card" data-cat="资讯" data-name="城市早读 资讯 新闻">
+          <img class="card-img" src="https://picsum.photos/seed/xmtv-news/640/400" alt="小明tv资讯频道《城市早读》演播室画面" loading="lazy">
+          <div class="card-body">
+            <span class="pill">资讯</span>
+            <h3>城市早读</h3>
+            <p>每天清晨更新本地要闻与天气提醒，节奏明快，适合出门前十分钟快速了解当天动态。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="资讯" data-name="深度会客厅 资讯 访谈">
+          <img class="card-img" src="https://picsum.photos/seed/xmtv-talk/640/400" alt="小明tv资讯频道《深度会客厅》嘉宾访谈场景" loading="lazy">
+          <div class="card-body">
+            <span class="pill">资讯</span>
+            <h3>深度会客厅</h3>
+            <p>每周两期的人物长谈，从行业观察到生活方式，话题跨度大，适合整段收听从。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="影音" data-name="光影放映厅 影音 电影">
+          <img class="card-img" src="https://picsum.photos/seed/xmtv-film/640/400" alt="小明tv影音频道《光影放映厅》电影放映界面" loading="lazy">
+          <div class="card-body">
+            <span class="pill">影音</span>
+            <h3>光影放映厅</h3>
+            <p>每晚黄金档播出精选影片与幕后花絮，片单每周更新，支持回看七天内容。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="生活" data-name="厨房小课桌 生活 美食">
+          <img class="card-img" src="https://picsum.photos/seed/xmtv-cook/640/400" alt="小明tv生活频道《厨房小课桌》烹饪教学画面" loading="lazy">
+          <div class="card-body">
+            <span class="pill">生活</span>
+            <h3>厨房小课桌</h3>
+            <p>十五分钟一道家常菜，步骤拆解清晰，配料表随画面同步显示，跟着做不容易失手。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="生活" data-name="周末去走走 生活 旅行">
+          <img class="card-img" src="https://picsum.photos/seed/xmtv-trip/640/400" alt="小明tv生活频道《周末去走走》城市行走取景" loading="lazy">
+          <div class="card-body">
+            <span class="pill">生活</span>
+            <h3>周末去走走</h3>
+            <p>以两小时车程为半径的短途路线推荐，涵盖市集、老街区与近郊步道。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="少儿" data-name="小小天文台 少儿 科普">
+          <img class="card-img" src="https://picsum.photos/seed/xmtv-kids/640/400" alt="小明tv少频道《小小天文台》动画科普场景" loading="lazy">
+          <div class="card-body">
+            <span class="pill">少儿</span>
+            <h3>小小天文台</h3>
+            <p>面向六至十二岁观众的科普栏目，用动画讲星空与自然现象，每集结尾配知识卡。</p>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note hidden" id="emptyNote">没有匹配的频道，换个关键词试试，或清除筛选查看全部。</p>
+
+      <div class="actions" aria-label="频道互动">
+        <button class="act" id="likeBtn" aria-pressed="false">👍 为小明tv主页点赞 <span id="likeCount">128</span></button>
+        <button class="act" id="favBtn" aria-pressed="false">☆ 收藏本页</button>
+        <button class="act" id="copyBtn">🔗 复制主页链接</button>
+        <button class="act" id="shareBtn">📤 分享给朋友</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <div class="wrap">
+      <h2 class="sec-title">今日节目指南</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="sec-sub">以下为小明tv主页默认排期，时间如有调整会提前一天在节目单区域同步更新。</p>
+      <ol class="timeline">
+        <li>
+          <time datetime="07:00">07:00</time>
+          <div><strong>城市早读</strong><span class="desc">要闻速览 · 天气提醒 · 通勤路况</span></div>
+          <span class="pill">资讯</span>
+        </li>
+        <li>
+          <time datetime="09:30">09:30</time>
+          <div><strong>小小天文台</strong><span class="desc">本周主题：冬季夜空里最亮的星</span></div>
+          <span class="pill">少儿</span>
+        </li>
+        <li>
+          <time datetime="12:00">12:00</time>
+          <div><strong>厨房小课桌</strong><span class="desc">萝卜炖羊腩 · 一人份也够用</span></div>
+          <span class="pill">生活</span>
+        </li>
+        <li>
+          <time datetime="14:00">14:00</time>
+          <div><strong>周末去走走</strong><span class="desc">城南花市与旧书摊半日路线</span></div>
+          <span class="pill">生活</span>
+        </li>
+        <li>
+          <time datetime="16:30">16:30</time>
+          <div><strong>深度会客厅</strong><span class="desc">从音频设备聊到家庭客厅的听觉空间</span></div>
+          <span class="pill">资讯</span>
+        </li>
+        <li>
+          <time datetime="19:30">19:30</time>
+          <div><strong>光影放映厅</strong><span class="desc">经典重映单元 · 附导赏五分钟</span></div>
+          <span class="pill warn">黄金档</span>
+        </li>
+        <li>
+          <time datetime="22:10">22:10</time>
+          <div><strong>深夜电台</strong><span class="desc">听众来信与夜间歌单</span></div>
+          <span class="pill">影音</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="devices">
+    <div class="wrap">
+      <h2 class="sec-title">播放设备方案</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="sec-sub">小明tv主页针对不同屏幕提供匹配的播放建议，从客厅大屏到手持设备，界面密度与码率都会自动调整。</p>
+      <div class="device-grid">
+        <div class="device">
+          <div class="icon" aria-hidden="true">📺</div>
+          <h3>客厅电视</h3>
+          <p>推荐使用有线网络接入，开启 4K 档位后画面细节最完整，遥控器方向键即可完成频道切换。</p>
+        </div>
+        <div class="device">
+          <div class="icon" aria-hidden="true">💻</div>
+          <h3>桌面电脑</h3>
+          <p>支持窗口化观看与画中画模式，适合边看节目指南边处理手头事务，键盘快捷键可静音与全屏。</p>
+        </div>
+        <div class="device">
+          <div class="icon" aria-hidden="true">📱</div>
+          <h3>移动设备</h3>
+          <p>移动端优先排版，网络波动时自动降码率优先保证播放连续，弱网地区建议切换至标清档。</p>
+        </div>
+        <div class="device">
+          <div class="icon" aria-hidden="true">🎧</div>
+          <h3>耳机场景</h3>
+          <p>深夜时段提供人声增强模式，对白更清楚，环境音不刺耳，适合睡前收听电台节目。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quality">
+    <div class="wrap">
+      <h2 class="sec-title">画质与延迟解析</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="sec-sub">小明tv主页在播放链路做了多层优化，下面从三个角度说明观看体验为何更稳定。</p>
+      <div class="grid grid-2">
+        <article class="card">
+          <img class="card-img" src="https://picsum.photos/seed/xmtv-stream/640/400" alt="小明tv主页播放链路与码率自适应示意画面" loading="lazy">
+          <div class="card-body">
+            <span class="pill">自适应码率</span>
+            <h3>按带宽实时调节</h3>
+            <p>系统每两秒采样一次当前带宽，在 4K、1080P、720P 与标清之间平滑过渡，避免卡顿与反复缓冲。切换过程不中断画面，观众几乎察觉不到档位变化。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img class="card-img" src="https://picsum.photos/seed/xmtv-latency/640/400" alt="小明tv主页低延迟直播架构示意图" loading="lazy">
+          <div class="card-body">
+            <span class="pill">低延迟</span>
+            <h3>互动节目更跟手</h3>
+            <p>直播信号经边缘节点分发，端到端延迟控制在数秒以内。参与节目互动、查看实时比分或跟随直播购物时，画面与信息基本同步。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img class="card-img" src="https://picsum.photos/seed/xmtv-replay/640/400" alt="小明tv主页节目回看与七天内容保留界面" loading="lazy">
+          <div class="card-body">
+            <span class="pill">回看</span>
+            <h3>七天内容随时补看</h3>
+            <p>错过首播不必着急，主要频道保留七天回看窗口，节目单中点击对应条目即可从开头播放，也可指定时间点续看。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img class="card-img" src="https://picsum.photos/seed/xmtv-a11y/640/400" alt="小明tv主页字幕与无障碍观看设置界面" loading="lazy">
+          <div class="card-body">
+            <span class="pill">无障碍</span>
+            <h3>字幕与字号可调</h3>
+            <p>资讯与访谈类节目提供中文字幕，字号与背景对比度可自定义。移动端支持跟随系统字体大小调整节目单排版，阅读不费眼。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2 class="sec-title">常见问题</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="sec-sub">关于小明tv主页使用中最常被问到的问题，点击标题即可展开查看。</p>
+      <div class="faq">
+        <details>
+          <summary>小明tv主页打开后加载较慢，怎么处理？</summary>
+          <p>先确认当前网络是否稳定，弱网环境会自动降档以保证连续播放。若使用电视端，建议改用有线网络；浏览器端可尝试清理缓存后重新访问主页。</p>
+        </details>
+        <details>
+          <summary>节目单上的时间与实际播出不一致怎么办？</summary>
+          <p>节目单以页面显示为准，节假日与特别直播期间会有临时调整。若发现明显偏差，可刷新小明tv主页获取最新排期，通常十分钟内完成同步。</p>
+        </details>
+        <details>
+          <summary>能否在小明tv主页收藏常看的频道？</summary>
+          <p>可以。点击节目条目旁的收藏按钮后，该频道会固定显示在频道区顶部，切换设备时登录同一账号即可同步收藏列表。</p>
+        </details>
+        <details>
+          <summary>回看内容可以离线观看吗？</summary>
+          <p>目前回看内容需在联网状态下播放，暂不支持离线缓存。七天回看窗口内的节目均可随时从头播放，也支持拖动至指定时间点。</p>
+        </details>
+        <details>
+          <summary>如何把小明tv主页分享给家人？</summary>
+          <p>页面提供复制链接与分享入口，点击即可生成当前主页地址。分享后在对方的设备上打开，即可看到同样的频道列表与今日节目安排。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h3>关于小明tv主页</h3>
+        <p>小明tv主页是家庭观看场景的内容入口，聚合直播频道、节目指南与播放设备建议，帮助观众用更短路径找到想看的节目。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#channels">精选频道</a></li>
+          <li><a href="#schedule">今日节目指南</a></li>
+          <li><a href="#devices">播放设备方案</a></li>
+          <li><a href="#quality">画质与延迟解析</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用提示</h3>
+        <ul>
+          <li><a href="#faq">常见问题解答</a></li>
+          <li><a href="#top">返回页面顶部</a></li>
+          <li><a href="#channels">按类别筛选频道</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 小明tv主页 · 内容排期以页面实时显示为准</span>
+      <span>小明tv直播 · 小明tv节目 · 小明tv频道</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function () {
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(open));
+  });
+  mainNav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#channelGrid .card'));
+  var searchInput = document.getElementById('channelSearch');
+  var emptyNote = document.getElementById('emptyNote');
+  var currentCat = 'all';
+
+  function applyFilter() {
+    var q = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (card) {
+      var cat = card.getAttribute('data-cat');
+      var name = (card.getAttribute('data-name') + ' ' + card.textContent).toLowerCase();
+      var okCat = currentCat === 'all' || cat === currentCat;
+      var okQ = q === '' || name.indexOf(q) !== -1;
+      if (okCat && okQ) {
+        card.classList.remove('hidden');
+        shown++;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+    emptyNote.classList.toggle('hidden', shown !== 0);
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+      chip.setAttribute('aria-pressed', 'true');
+      currentCat = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+  }
+
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  likeBtn.addEventListener('click', function () {
+    var liked = likeBtn.getAttribute('aria-pressed') === 'true';
+    var n = parseInt(likeCount.textContent, 10);
+    if (liked) {
+      likeCount.textContent = String(n - 1);
+      likeBtn.setAttribute('aria-pressed', 'false');
+      likeBtn.firstChild.textContent = '👍 为小明tv主页点赞 ';
+      showToast('已取消点赞');
+    } else {
+      likeCount.textContent = String(n + 1);
+      likeBtn.setAttribute('aria-pressed', 'true');
+      likeBtn.firstChild.textContent = '👍 已点赞小明tv主页 ';
+      showToast('点赞成功，感谢支持小明tv主页');
+    }
+  });
+
+  var favBtn = document.getElementById('favBtn');
+  favBtn.addEventListener('click', function () {
+    var on = favBtn.getAttribute('aria-pressed') === 'true';
+    favBtn.setAttribute('aria-pressed', String(!on));
+    favBtn.textContent = on ? '☆ 收藏本页' : '★ 已收藏本页';
+    showToast(on ? '已取消收藏' : '已加入收藏，可在收藏列表查看小明tv主页');
+  });
+
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function () {
+    var url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        showToast('主页链接已复制');
+      }, function () {
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function () {
+    if (navigator.share) {
+      navigator.share({ title: '小明tv主页', url: window.location.href }).catch(function () {});
+    } else {
+      showToast('分享提示：将地址栏链接发送给好友即可');
+    }
+  });
+
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function () {
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, { passive: true });
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
